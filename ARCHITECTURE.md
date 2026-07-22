@@ -1,8 +1,8 @@
-# Hallaqi Architecture
+# Sallahi Architecture
 
 ## Overview
 
-Hallaqi follows a feature-based architecture with clear separation of concerns. The frontend is a React SPA that communicates with Supabase for all backend operations.
+Sallahi follows a feature-based architecture with clear separation of concerns. The frontend is a React SPA that communicates with Supabase for all backend operations.
 
 ## Folder Structure
 

@@ -2,8 +2,8 @@
  * Barber profile completion progress — derived from live data,
  * with optional "continue later" dismissal in localStorage.
  */
-const LATER_KEY = 'hallaqi-barber-onboarding-later-v1';
-const CELEBRATED_KEY = 'hallaqi-barber-onboarding-celebrated-v1';
+const LATER_KEY = 'sallahi-barber-onboarding-later-v1';
+const CELEBRATED_KEY = 'sallahi-barber-onboarding-celebrated-v1';
 
 export type OnboardingStepId =
   | 'info'

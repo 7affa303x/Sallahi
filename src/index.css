@@ -111,13 +111,13 @@
     font-size: 18px;
   }
 
-  html.hallaqi-high-contrast {
+  html.sallahi-high-contrast {
     filter: contrast(1.18);
   }
 
-  html.hallaqi-reduce-motion *,
-  html.hallaqi-reduce-motion *::before,
-  html.hallaqi-reduce-motion *::after {
+  html.sallahi-reduce-motion *,
+  html.sallahi-reduce-motion *::before,
+  html.sallahi-reduce-motion *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

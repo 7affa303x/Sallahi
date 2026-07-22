@@ -7,17 +7,17 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import Stripe from 'https://esm.sh/stripe@14.14.0?target=deno'
 
 const allowedOrigins = new Set([
-  'https://www.hallaqi.app',
-  'https://hallaqi.app',
-  'https://hallaqi.vercel.app',
+  'https://www.sallahi.app',
+  'https://sallahi.app',
+  'https://sallahi.vercel.app',
   'http://localhost:3000',
   'http://127.0.0.1:3000',
 ])
 
 const corsHeaders = (req: Request) => {
-  const origin = req.headers.get('origin') || 'https://www.hallaqi.app'
+  const origin = req.headers.get('origin') || 'https://www.sallahi.app'
   return {
-    'Access-Control-Allow-Origin': allowedOrigins.has(origin) ? origin : 'https://www.hallaqi.app',
+    'Access-Control-Allow-Origin': allowedOrigins.has(origin) ? origin : 'https://www.sallahi.app',
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
     'Vary': 'Origin',
   }

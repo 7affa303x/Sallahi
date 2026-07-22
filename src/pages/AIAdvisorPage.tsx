@@ -49,7 +49,7 @@ export default function AIAdvisorPage() {
 
   const discoveryWilaya = useMemo(() => {
     try {
-      return localStorage.getItem('hallaqi-discovery-wilaya') || undefined;
+      return localStorage.getItem('sallahi-discovery-wilaya') || undefined;
     } catch {
       return undefined;
     }
@@ -121,7 +121,7 @@ export default function AIAdvisorPage() {
         </button>
         <div>
           <h1 className="font-bold flex items-center gap-2" style={{ color: themeConfig.colors.text }}><Sparkles size={17} style={{ color: themeConfig.colors.accent }} /> مساعد حلاقي</h1>
-          <p className="text-[10px]" style={{ color: themeConfig.colors.textMuted }}>مساعد Hallaqi — نصائح عناية… وأي سؤال بأسلوب حلاقي ذكي</p>
+          <p className="text-[10px]" style={{ color: themeConfig.colors.textMuted }}>مساعد Sallahi — نصائح عناية… وأي سؤال بأسلوب حلاقي ذكي</p>
         </div>
       </header>
 
@@ -205,7 +205,7 @@ export default function AIAdvisorPage() {
           )}
           {providerReady && capabilities.provider === 'groq' && (
             <p className="text-[11px] mt-2" style={{ color: themeConfig.colors.textMuted }}>
-              يعرف سياسات Hallaqi والحلاقين على المنصة. حد يومي لحماية الخدمة.
+              يعرف سياسات Sallahi والحلاقين على المنصة. حد يومي لحماية الخدمة.
             </p>
           )}
           {providerReady && capabilities.provider === 'gemini' && (

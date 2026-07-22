@@ -38,8 +38,8 @@ import {
   Crosshair, Wallet, Home, Crown,
 } from 'lucide-react';
 
-const GPS_TRIED_KEY = 'hallaqi-discovery-gps-tried-v1';
-const COUNTRY_KEY = 'hallaqi-discovery-country-v1';
+const GPS_TRIED_KEY = 'sallahi-discovery-gps-tried-v1';
+const COUNTRY_KEY = 'sallahi-discovery-country-v1';
 
 const tagIcons: Record<string, typeof Zap> = {
   active: Zap,
@@ -81,7 +81,7 @@ export default function BookingTab() {
     try { return localStorage.getItem(COUNTRY_KEY) || settings.countryCode || 'DZ'; } catch { return settings.countryCode || 'DZ'; }
   });
   const [selectedWilaya, setSelectedWilaya] = useState(
-    () => settings.discoveryWilaya || (typeof localStorage !== 'undefined' ? localStorage.getItem('hallaqi-discovery-wilaya') || '' : ''),
+    () => settings.discoveryWilaya || (typeof localStorage !== 'undefined' ? localStorage.getItem('sallahi-discovery-wilaya') || '' : ''),
   );
   const [wilayaQuery, setWilayaQuery] = useState('');
   const [showFilters, setShowFilters] = useState(false);
@@ -109,8 +109,8 @@ export default function BookingTab() {
   const persistWilaya = useCallback((wilaya: string) => {
     setSelectedWilaya(wilaya);
     try {
-      if (wilaya) localStorage.setItem('hallaqi-discovery-wilaya', wilaya);
-      else localStorage.removeItem('hallaqi-discovery-wilaya');
+      if (wilaya) localStorage.setItem('sallahi-discovery-wilaya', wilaya);
+      else localStorage.removeItem('sallahi-discovery-wilaya');
     } catch { /* ignore */ }
     updateSettings({ discoveryWilaya: wilaya });
   }, [updateSettings]);
@@ -165,7 +165,7 @@ export default function BookingTab() {
       if (!alreadyTried) sessionStorage.setItem(GPS_TRIED_KEY, '1');
     } catch { /* ignore */ }
     if (alreadyTried) return;
-    const saved = settings.discoveryWilaya || (typeof localStorage !== 'undefined' ? localStorage.getItem('hallaqi-discovery-wilaya') : null);
+    const saved = settings.discoveryWilaya || (typeof localStorage !== 'undefined' ? localStorage.getItem('sallahi-discovery-wilaya') : null);
     if (saved) return;
     requestLocation(true);
   // intentionally once on mount
@@ -368,7 +368,7 @@ export default function BookingTab() {
           <div className="flex items-center gap-2">
             <BrandLogo className="w-9 h-9 shadow-sm" priority />
             <div>
-              <h1 className="text-lg font-bold leading-tight" style={{ color: themeConfig.colors.text }}>HALLAQI</h1>
+              <h1 className="text-lg font-bold leading-tight" style={{ color: themeConfig.colors.text }}>SALLAHI</h1>
               <p className="text-[10px]" style={{ color: themeConfig.colors.textMuted }}>حلاقي</p>
             </div>
           </div>
@@ -915,7 +915,7 @@ export default function BookingTab() {
 
       <div className="px-4 mt-6 mb-4 text-center space-y-2">
         <p className="text-[11px] leading-5" style={{ color: themeConfig.colors.textMuted }}>
-          {t('cashOnVisit')} · support@hallaqi.app
+          {t('cashOnVisit')} · support@sallahi.app
         </p>
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-bold">
           <button type="button" onClick={() => navigate('home', { openLegal: 'help', redirectTab: 'profile' })} style={{ color: themeConfig.colors.primary }}>{t('help')}</button>

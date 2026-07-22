@@ -655,7 +655,7 @@ export default function BookingFlowPage() {
           <button
             type="button"
             onClick={() => {
-              try { sessionStorage.setItem('hallaqi-force-client-appointments', '1'); } catch { /* ignore */ }
+              try { sessionStorage.setItem('sallahi-force-client-appointments', '1'); } catch { /* ignore */ }
               setConfirmed(false);
               setActiveTab('appointments');
             }}

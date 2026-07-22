@@ -48,7 +48,7 @@ export default function SellerDashboardPage() {
       if (profile.isTrustedDoctor || profile.isVerified) setDoctorVerified(true);
       else {
         try {
-          setDoctorVerified(localStorage.getItem(`hallaqi-doctor-verify-${sellerId}`) === 'requested');
+          setDoctorVerified(localStorage.getItem(`sallahi-doctor-verify-${sellerId}`) === 'requested');
         } catch { /* ignore */ }
       }
     })();

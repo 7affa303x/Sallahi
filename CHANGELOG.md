@@ -1,4 +1,4 @@
-# Hallaqi Changelog
+# Sallahi Changelog
 
 ## v12.1.0 — Product Completion & Growth
 

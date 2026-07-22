@@ -8,9 +8,9 @@
     || /access_token=/.test(h) || /type=recovery/.test(h);
   if (!oauth) return;
 
-  window.__HALLAQI_OAUTH_RETURN = true;
-  window.__HALLAQI_AUTH_SHELL_PENDING = false;
-  window.__HALLAQI_SKIP_SW_REGISTER = true;
+  window.__SALLAHI_OAUTH_RETURN = true;
+  window.__SALLAHI_AUTH_SHELL_PENDING = false;
+  window.__SALLAHI_SKIP_SW_REGISTER = true;
 
   try {
     if (navigator.serviceWorker) {
@@ -42,8 +42,8 @@
  * 3) Every visit → fetch fresh build id; auto-upgrade if deploy changed
  */
 (function () {
-  var BUILD_KEY = 'hallaqi-app-build-v1';
-  var UPGRADE_KEY = 'hallaqi-shell-upgrade';
+  var BUILD_KEY = 'sallahi-app-build-v1';
+  var UPGRADE_KEY = 'sallahi-shell-upgrade';
 
   function getStoredBuild() {
     try { return localStorage.getItem(BUILD_KEY) || ''; } catch (e) { return ''; }
@@ -54,13 +54,13 @@
   }
 
   function readBuildFromHtml(html) {
-    var m = html.match(/name=["']hallaqi-build["'][^>]*content=["']([^"']+)["']/i)
+    var m = html.match(/name=["']sallahi-build["'][^>]*content=["']([^"']+)["']/i)
       || html.match(/content=["']([^"']+)["'][^>]*name=["']([^"']+)["']/i);
     return m ? (m[1] || m[2] || '') : '';
   }
 
   function readBuildFromDocument() {
-    var meta = document.querySelector('meta[name="hallaqi-build"]');
+    var meta = document.querySelector('meta[name="sallahi-build"]');
     return meta ? (meta.getAttribute('content') || '') : '';
   }
 
@@ -78,7 +78,7 @@
   function reloadWithRefresh(tag) {
     if (isOAuthReturn()) return;
     var u = new URL(location.href);
-    u.searchParams.set('hallaqi_refresh', String(tag || 'shell').slice(0, 24));
+    u.searchParams.set('sallahi_refresh', String(tag || 'shell').slice(0, 24));
     location.replace(u.pathname + u.search + u.hash);
   }
 
@@ -106,11 +106,11 @@
   }
 
   function finishShellGate(reloading) {
-    if (!reloading) window.__HALLAQI_AUTH_SHELL_PENDING = false;
+    if (!reloading) window.__SALLAHI_AUTH_SHELL_PENDING = false;
   }
 
   function isOAuthReturn() {
-    if (window.__HALLAQI_OAUTH_RETURN) return true;
+    if (window.__SALLAHI_OAUTH_RETURN) return true;
     var q = location.search || '';
     var h = location.hash || '';
     return /[?&]code=/.test(q) || /[?&]error=/.test(q)
@@ -134,16 +134,16 @@
   }
 
   try {
-    if (location.hostname === 'www.hallaqi.app') {
-      location.replace('https://hallaqi.app' + location.pathname + location.search + location.hash);
+    if (location.hostname === 'www.sallahi.app') {
+      location.replace('https://sallahi.app' + location.pathname + location.search + location.hash);
       return;
     }
 
     // Supabase must read ?code= / #access_token= on first paint — never reload or block React.
     if (isOAuthReturn()) {
-      window.__HALLAQI_OAUTH_RETURN = true;
-      window.__HALLAQI_AUTH_SHELL_PENDING = false;
-      window.__HALLAQI_SKIP_SW_REGISTER = true;
+      window.__SALLAHI_OAUTH_RETURN = true;
+      window.__SALLAHI_AUTH_SHELL_PENDING = false;
+      window.__SALLAHI_SKIP_SW_REGISTER = true;
       try {
         if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
           navigator.serviceWorker.getRegistrations().then(function (regs) {
@@ -159,11 +159,11 @@
       return;
     }
 
-    window.__HALLAQI_AUTH_SHELL_PENDING = true;
+    window.__SALLAHI_AUTH_SHELL_PENDING = true;
     runVersionCheck()
       .then(function (reloading) { finishShellGate(reloading); })
       .catch(function () { finishShellGate(false); });
   } catch (e) {
-    window.__HALLAQI_AUTH_SHELL_PENDING = false;
+    window.__SALLAHI_AUTH_SHELL_PENDING = false;
   }
 })();

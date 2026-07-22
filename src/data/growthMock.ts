@@ -37,7 +37,7 @@ export const GROWTH_PROGRESS_MOCK: GrowthProgressMock = {
   badgeCount: 0,
 };
 
-export const GROWTH_REFERRAL_CODE = 'HALLAQI-AB12';
+export const GROWTH_REFERRAL_CODE = 'SALLAHI-AB12';
 
 export const GROWTH_REFERRAL_STATS_MOCK = {
   invitedUsers: 0,

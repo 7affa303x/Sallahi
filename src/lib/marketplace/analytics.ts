@@ -3,7 +3,7 @@ import { mockMarketplaceAnalytics } from '@/data/marketplaceSeed';
 import { trackMarketplaceEventRemote } from '@/supabase/marketplace';
 import { FEATURE_FLAGS } from '@/lib/featureFlags';
 
-const LOCAL_KEY = 'hallaqi-marketplace-analytics';
+const LOCAL_KEY = 'sallahi-marketplace-analytics';
 
 interface LocalEvent {
   eventType: MarketplaceAnalyticsEventType;

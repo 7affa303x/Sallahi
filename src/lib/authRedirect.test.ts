@@ -16,17 +16,17 @@ describe('authRedirect', () => {
       ...window,
       location: {
         ...window.location,
-        hostname: 'hallaqi.app',
-        origin: 'https://hallaqi.app',
-        href: 'https://hallaqi.app/',
+        hostname: 'sallahi.app',
+        origin: 'https://sallahi.app',
+        href: 'https://sallahi.app/',
         pathname: '/',
         search: '',
         hash: '',
       },
     });
-    expect(getAuthRedirectUrl('/')).toBe('https://hallaqi.app/');
-    expect(getAuthRedirectUrl('/reset-password')).toBe('https://hallaqi.app/reset-password');
-    expect(getCanonicalOrigin()).toBe('https://hallaqi.app');
+    expect(getAuthRedirectUrl('/')).toBe('https://sallahi.app/');
+    expect(getAuthRedirectUrl('/reset-password')).toBe('https://sallahi.app/reset-password');
+    expect(getCanonicalOrigin()).toBe('https://sallahi.app');
   });
 
   it('canonicalizes www to apex so OAuth does not split hosts/SW', () => {
@@ -34,16 +34,16 @@ describe('authRedirect', () => {
       ...window,
       location: {
         ...window.location,
-        hostname: 'www.hallaqi.app',
-        origin: 'https://www.hallaqi.app',
-        href: 'https://www.hallaqi.app/',
+        hostname: 'www.sallahi.app',
+        origin: 'https://www.sallahi.app',
+        href: 'https://www.sallahi.app/',
         pathname: '/',
         search: '',
         hash: '',
       },
     });
-    expect(getAuthRedirectUrl('/')).toBe('https://hallaqi.app/');
-    expect(getCanonicalOrigin()).toBe('https://hallaqi.app');
+    expect(getAuthRedirectUrl('/')).toBe('https://sallahi.app/');
+    expect(getCanonicalOrigin()).toBe('https://sallahi.app');
   });
 
   it('keeps ephemeral vercel deployment preview for end-to-end login tests', () => {
@@ -51,17 +51,17 @@ describe('authRedirect', () => {
       ...window,
       location: {
         ...window.location,
-        hostname: 'hallaqi-8yj9ildjr-souf303x.vercel.app',
-        origin: 'https://hallaqi-8yj9ildjr-souf303x.vercel.app',
-        href: 'https://hallaqi-8yj9ildjr-souf303x.vercel.app/',
+        hostname: 'sallahi-8yj9ildjr-souf303x.vercel.app',
+        origin: 'https://sallahi-8yj9ildjr-souf303x.vercel.app',
+        href: 'https://sallahi-8yj9ildjr-souf303x.vercel.app/',
         pathname: '/',
         search: '',
         hash: '',
       },
       history: { ...window.history, state: null, replaceState: vi.fn() },
     });
-    expect(getAuthRedirectUrl('/')).toBe('https://hallaqi-8yj9ildjr-souf303x.vercel.app/');
-    expect(getCanonicalOrigin()).toBe('https://hallaqi-8yj9ildjr-souf303x.vercel.app');
+    expect(getAuthRedirectUrl('/')).toBe('https://sallahi-8yj9ildjr-souf303x.vercel.app/');
+    expect(getCanonicalOrigin()).toBe('https://sallahi-8yj9ildjr-souf303x.vercel.app');
   });
 
   it('keeps git-branch vercel preview origin', () => {
@@ -69,16 +69,16 @@ describe('authRedirect', () => {
       ...window,
       location: {
         ...window.location,
-        hostname: 'hallaqi-git-cursor-launch-hotfix-prod-93d3-souf303x.vercel.app',
-        origin: 'https://hallaqi-git-cursor-launch-hotfix-prod-93d3-souf303x.vercel.app',
-        href: 'https://hallaqi-git-cursor-launch-hotfix-prod-93d3-souf303x.vercel.app/',
+        hostname: 'sallahi-git-cursor-launch-hotfix-prod-93d3-souf303x.vercel.app',
+        origin: 'https://sallahi-git-cursor-launch-hotfix-prod-93d3-souf303x.vercel.app',
+        href: 'https://sallahi-git-cursor-launch-hotfix-prod-93d3-souf303x.vercel.app/',
         pathname: '/',
         search: '',
         hash: '',
       },
     });
     expect(getAuthRedirectUrl('/')).toBe(
-      'https://hallaqi-git-cursor-launch-hotfix-prod-93d3-souf303x.vercel.app/',
+      'https://sallahi-git-cursor-launch-hotfix-prod-93d3-souf303x.vercel.app/',
     );
   });
 
@@ -87,16 +87,16 @@ describe('authRedirect', () => {
       ...window,
       location: {
         ...window.location,
-        hostname: 'hallaqi.vercel.app',
-        origin: 'https://hallaqi.vercel.app',
-        href: 'https://hallaqi.vercel.app/',
+        hostname: 'sallahi.vercel.app',
+        origin: 'https://sallahi.vercel.app',
+        href: 'https://sallahi.vercel.app/',
         pathname: '/',
         search: '',
         hash: '',
       },
     });
-    expect(getAuthRedirectUrl('/')).toBe('https://hallaqi.app/');
-    expect(getCanonicalOrigin()).toBe('https://hallaqi.app');
+    expect(getAuthRedirectUrl('/')).toBe('https://sallahi.app/');
+    expect(getCanonicalOrigin()).toBe('https://sallahi.app');
   });
 
   it('clears oauth error query params', () => {
@@ -105,9 +105,9 @@ describe('authRedirect', () => {
       ...window,
       location: {
         ...window.location,
-        hostname: 'hallaqi.app',
-        origin: 'https://hallaqi.app',
-        href: 'https://hallaqi.app/?error=server_error&error_description=Server%20error',
+        hostname: 'sallahi.app',
+        origin: 'https://sallahi.app',
+        href: 'https://sallahi.app/?error=server_error&error_description=Server%20error',
         pathname: '/',
         search: '?error=server_error&error_description=Server%20error',
         hash: '',
@@ -119,9 +119,9 @@ describe('authRedirect', () => {
   });
 
   it('detects oauth callback urls', () => {
-    expect(isOAuthCallbackUrl('https://hallaqi.app/?code=abc')).toBe(true);
-    expect(isOAuthCallbackUrl('https://hallaqi.app/#access_token=x')).toBe(true);
-    expect(isOAuthCallbackUrl('https://hallaqi.app/')).toBe(false);
+    expect(isOAuthCallbackUrl('https://sallahi.app/?code=abc')).toBe(true);
+    expect(isOAuthCallbackUrl('https://sallahi.app/#access_token=x')).toBe(true);
+    expect(isOAuthCallbackUrl('https://sallahi.app/')).toBe(false);
   });
 
   it('strips access_token hash after session is applied', () => {
@@ -130,9 +130,9 @@ describe('authRedirect', () => {
       ...window,
       location: {
         ...window.location,
-        hostname: 'hallaqi.app',
-        origin: 'https://hallaqi.app',
-        href: 'https://hallaqi.app/#access_token=eyJhbGci&expires_in=3600&token_type=bearer',
+        hostname: 'sallahi.app',
+        origin: 'https://sallahi.app',
+        href: 'https://sallahi.app/#access_token=eyJhbGci&expires_in=3600&token_type=bearer',
         pathname: '/',
         search: '',
         hash: '#access_token=eyJhbGci&expires_in=3600&token_type=bearer',
@@ -149,9 +149,9 @@ describe('authRedirect', () => {
       ...window,
       location: {
         ...window.location,
-        hostname: 'hallaqi.app',
-        origin: 'https://hallaqi.app',
-        href: 'https://hallaqi.app/?code=83cc9c62-902a-49ab-b123',
+        hostname: 'sallahi.app',
+        origin: 'https://sallahi.app',
+        href: 'https://sallahi.app/?code=83cc9c62-902a-49ab-b123',
         pathname: '/',
         search: '?code=83cc9c62-902a-49ab-b123',
         hash: '',
@@ -168,9 +168,9 @@ describe('authRedirect', () => {
       ...window,
       location: {
         ...window.location,
-        hostname: 'hallaqi.app',
-        origin: 'https://hallaqi.app',
-        href: 'https://hallaqi.app/#section',
+        hostname: 'sallahi.app',
+        origin: 'https://sallahi.app',
+        href: 'https://sallahi.app/#section',
         pathname: '/',
         search: '',
         hash: '#section',

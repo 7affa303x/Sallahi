@@ -7,7 +7,7 @@
 #   GEMINI_API_KEY          — Google AI Studio auth key
 # Optional:
 #   SUPABASE_PROJECT_REF    — default: cdwzbtjwqybnahhbhldy
-#   VERCEL_PROJECT          — default: hallaqi (or your linked project name)
+#   VERCEL_PROJECT          — default: sallahi (or your linked project name)
 
 set -euo pipefail
 
@@ -15,7 +15,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 PROJECT_REF="${SUPABASE_PROJECT_REF:-cdwzbtjwqybnahhbhldy}"
-VERCEL_PROJECT="${VERCEL_PROJECT:-hallaqi}"
+VERCEL_PROJECT="${VERCEL_PROJECT:-sallahi}"
 
 require() {
   local name="$1"
@@ -25,7 +25,7 @@ require() {
   fi
 }
 
-echo "==> Hallaqi Barber Studio launch setup"
+echo "==> Sallahi Barber Studio launch setup"
 require SUPABASE_ACCESS_TOKEN
 require SUPABASE_DB_PASSWORD
 require VERCEL_TOKEN
@@ -54,5 +54,5 @@ echo "==> 3/3 Redeploy production (optional)"
 npx vercel deploy --prod --token "$VERCEL_TOKEN" --project "$VERCEL_PROJECT" --yes || echo "⚠️  Deploy skipped — trigger redeploy from Vercel dashboard if needed."
 
 echo "✅ Launch setup complete."
-echo "   Verify: curl https://www.hallaqi.app/api/ai/capabilities"
+echo "   Verify: curl https://www.sallahi.app/api/ai/capabilities"
 echo "   Rotate GEMINI_API_KEY if it was ever shared in chat."

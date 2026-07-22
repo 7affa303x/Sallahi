@@ -1,4 +1,4 @@
-# Hallaqi Deployment Guide
+# Sallahi Deployment Guide
 
 ## Prerequisites
 
@@ -9,7 +9,7 @@
 ## Step 1: Supabase
 
 ### 1.1 Official Project
-Production uses Supabase project `cdwzbtjwqybnahhbhldy`. Do not deploy Hallaqi
+Production uses Supabase project `cdwzbtjwqybnahhbhldy`. Do not deploy Sallahi
 schema or functions to similarly named projects.
 
 ### 1.2 Run Migrations
@@ -25,15 +25,15 @@ Buckets and policies are migration-managed. Public: `avatars`, `covers`,
 ### 1.4 Auth Settings (critical — wrong Site URL = “old app after Google login”)
 1. Go to Authentication → URL Configuration
 2. Enable Email provider + Google OAuth
-3. Set **Site URL** to the canonical apex only: `https://hallaqi.app`  
-   - Never use `www.hallaqi.app` or an old `*.vercel.app` URL as Site URL  
+3. Set **Site URL** to the canonical apex only: `https://sallahi.app`  
+   - Never use `www.sallahi.app` or an old `*.vercel.app` URL as Site URL  
    - If `redirectTo` is not allow-listed, Supabase **falls back to Site URL** — that is how users land on an old build after login
 4. Redirect URLs allow-list (all required):
-   - `https://hallaqi.app/**`
-   - `https://www.hallaqi.app/**` (safety; Vercel also redirects www→apex)
+   - `https://sallahi.app/**`
+   - `https://www.sallahi.app/**` (safety; Vercel also redirects www→apex)
    - `http://localhost:3000/**` and `http://localhost:5173/**`
    - Vercel PR previews: `https://*-souf303x.vercel.app/**` (or your team slug)
-5. After changing Site URL / allow-list, test Google login from both `hallaqi.app` and a fresh preview URL
+5. After changing Site URL / allow-list, test Google login from both `sallahi.app` and a fresh preview URL
 
 ## Step 2: Vercel
 
@@ -79,7 +79,7 @@ After deployment, verify:
 ```bash
 # 1. Clone repo
 git clone <repo-url>
-cd hallaqi
+cd sallahi
 
 # 2. Install dependencies
 npm install

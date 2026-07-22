@@ -239,7 +239,7 @@ export async function requestDoctorFreeVerification(sellerId: string): Promise<{
   };
   saveLocalSeller(next);
   try {
-    localStorage.setItem(`hallaqi-doctor-verify-${sellerId}`, 'requested');
+    localStorage.setItem(`sallahi-doctor-verify-${sellerId}`, 'requested');
   } catch { /* ignore */ }
   return { ok: true };
 }
@@ -346,7 +346,7 @@ export async function ensureMarketplaceSellerProfile(input: {
   return stub;
 }
 
-const LOCAL_SELLERS_KEY = 'hallaqi-local-sellers';
+const LOCAL_SELLERS_KEY = 'sallahi-local-sellers';
 
 function readLocalSellers(): MarketplaceSeller[] {
   try {
@@ -578,7 +578,7 @@ export async function requestMarketplaceSubscription(
     }
   }
   try {
-    const key = 'hallaqi-marketplace-sub-requests';
+    const key = 'sallahi-marketplace-sub-requests';
     const raw = localStorage.getItem(key);
     const list = raw ? JSON.parse(raw) as Array<Record<string, string>> : [];
     list.unshift({

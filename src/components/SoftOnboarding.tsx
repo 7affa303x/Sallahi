@@ -4,7 +4,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { translate } from '@/lib/i18n';
 import { X, CalendarDays, MapPin, UserPlus } from 'lucide-react';
 
-const STORAGE_KEY = 'hallaqi-onboarding-v2-done';
+const STORAGE_KEY = 'sallahi-onboarding-v2-done';
 
 /**
  * First-visit soft onboarding — booking cash + wilaya + account.

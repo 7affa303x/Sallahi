@@ -24,6 +24,6 @@ describe('growthMock UI shell data', () => {
     expect(WEEKLY_MISSIONS_MOCK.length).toBeGreaterThan(0);
     expect(MONTHLY_MISSIONS_MOCK.length).toBeGreaterThan(0);
     expect(GROWTH_BADGES_MOCK).toHaveLength(8);
-    expect(GROWTH_REFERRAL_CODE).toBe('HALLAQI-AB12');
+    expect(GROWTH_REFERRAL_CODE).toBe('SALLAHI-AB12');
   });
 });

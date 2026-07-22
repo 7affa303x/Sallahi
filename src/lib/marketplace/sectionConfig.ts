@@ -1,6 +1,6 @@
 import type { MarketplaceSectionConfig } from '@/types/marketplace';
 
-const KEY = 'hallaqi-marketplace-section-config';
+const KEY = 'sallahi-marketplace-section-config';
 
 export const DEFAULT_MARKETPLACE_SECTIONS: MarketplaceSectionConfig = {
   showProductOfTheDay: true,
@@ -32,7 +32,7 @@ export function writeMarketplaceSectionConfig(config: MarketplaceSectionConfig):
   }
 }
 
-const REPORTS_KEY = 'hallaqi-marketplace-reports';
+const REPORTS_KEY = 'sallahi-marketplace-reports';
 
 export interface MarketplaceReport {
   id: string;

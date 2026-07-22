@@ -1,4 +1,4 @@
--- Hallaqi Production Schema Migration v2
+-- Sallahi Production Schema Migration v2
 -- Matches TypeScript types exactly (profiles, professionals, services as separate table)
 -- Run this in Supabase SQL Editor
 

@@ -3,15 +3,15 @@ self.addEventListener('push', event => {
   try {
     payload = event.data ? event.data.json() : {};
   } catch {
-    payload = { title: 'Hallaqi', body: event.data ? event.data.text() : '' };
+    payload = { title: 'Sallahi', body: event.data ? event.data.text() : '' };
   }
 
-  const title = payload.title || 'Hallaqi';
+  const title = payload.title || 'Sallahi';
   const options = {
     body: payload.body || payload.message || 'لديك تحديث جديد',
     icon: '/logo-icon-192.png',
     badge: '/logo-icon-192.png',
-    tag: payload.tag || `hallaqi-${Date.now()}`,
+    tag: payload.tag || `sallahi-${Date.now()}`,
     data: { url: payload.url || '/?screen=notifications' },
     dir: 'rtl',
     lang: 'ar',

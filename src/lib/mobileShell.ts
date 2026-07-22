@@ -3,7 +3,7 @@
  * "Request Desktop Site" widens CSS viewport (common after OAuth login).
  */
 
-export const MOBILE_SHELL_CLASS = 'hallaqi-mobile-shell';
+export const MOBILE_SHELL_CLASS = 'sallahi-mobile-shell';
 
 type NavigatorWithUAData = Navigator & {
   userAgentData?: { mobile?: boolean };

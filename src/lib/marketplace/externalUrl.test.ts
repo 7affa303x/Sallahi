@@ -4,7 +4,7 @@ import { canOpenExternalStore, sanitizeExternalHttpsUrl } from '@/lib/marketplac
 describe('externalUrl safety', () => {
   it('allows https storefronts', () => {
     expect(sanitizeExternalHttpsUrl('https://shop.example.com/path')).toContain('https://shop.example.com');
-    expect(canOpenExternalStore('https://hallaqi.vercel.app')).toBe(true);
+    expect(canOpenExternalStore('https://sallahi.vercel.app')).toBe(true);
   });
 
   it('rejects http, javascript, and localhost', () => {

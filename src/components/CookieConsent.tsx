@@ -6,7 +6,7 @@ import {
   type AnalyticsConsent,
 } from '@/lib/analyticsConsent';
 
-const ONBOARDING_KEY = 'hallaqi-onboarding-v1-done';
+const ONBOARDING_KEY = 'sallahi-onboarding-v1-done';
 
 const AUTH_SCREENS = new Set([
   'login',

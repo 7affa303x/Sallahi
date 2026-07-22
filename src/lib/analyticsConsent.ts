@@ -2,8 +2,8 @@
 
 export type AnalyticsConsent = 'accepted' | 'declined' | null;
 
-const STORAGE_KEY = 'hallaqi-analytics-consent';
-const COOKIE_KEY = 'hallaqi_analytics_consent';
+const STORAGE_KEY = 'sallahi-analytics-consent';
+const COOKIE_KEY = 'sallahi_analytics_consent';
 
 function readCookie(): string | null {
   try {

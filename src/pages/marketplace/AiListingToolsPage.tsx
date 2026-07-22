@@ -164,7 +164,7 @@ function localFallback(tool: ToolKind, prompt: string): string {
     case 'title':
       return `${clean} — جودة صالون احترافية | توصيل الجزائر`;
     case 'seo':
-      return `${clean}. منتج مختار بعناية لعشاق العناية الشخصية في الجزائر. اكتشف التفاصيل على متجرنا الرسمي عبر Hallaqi.`;
+      return `${clean}. منتج مختار بعناية لعشاق العناية الشخصية في الجزائر. اكتشف التفاصيل على متجرنا الرسمي عبر Sallahi.`;
     case 'keywords':
       return clean.split(/\s+/).slice(0, 8).concat(['عناية', 'جزائر', 'صالون', 'حلاق']).join('، ');
     case 'service':

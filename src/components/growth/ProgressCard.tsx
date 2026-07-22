@@ -32,7 +32,7 @@ export default function ProgressCard() {
       />
       <div className="relative flex items-start justify-between gap-3 mb-4">
         <div>
-          <p className="text-[10px] font-bold tracking-wide text-white/50 mb-1">HALLAQI PROGRESS</p>
+          <p className="text-[10px] font-bold tracking-wide text-white/50 mb-1">SALLAHI PROGRESS</p>
           <h2 className="text-2xl font-black text-white">Level {level}</h2>
           <p className="text-sm font-semibold mt-1" style={{ color: accent }}>{xp} XP</p>
         </div>

@@ -1,4 +1,4 @@
--- Hallaqi Storage Policies
+-- Sallahi Storage Policies
 -- Run in Supabase SQL Editor after creating buckets
 
 -- ============================================

@@ -9,13 +9,13 @@ function isLocalHost(hostname: string): boolean {
 
 /**
  * Ephemeral Vercel *preview* hosts (git/branch deployments), not production aliases
- * like `hallaqi.vercel.app` which must redirect to the canonical apex.
+ * like `sallahi.vercel.app` which must redirect to the canonical apex.
  */
 function isEphemeralVercelPreview(hostname: string): boolean {
   if (!hostname.endsWith('.vercel.app')) return false;
   // Branch / PR previews: project-git-<branch>-<team>.vercel.app
   if (hostname.includes('-git-')) return true;
-  // Hashed deployment URLs: hallaqi-<hash>-souf303x.vercel.app
+  // Hashed deployment URLs: sallahi-<hash>-souf303x.vercel.app
   if (/^[a-z0-9-]+-[a-z0-9]{6,}-[a-z0-9-]+\.vercel\.app$/i.test(hostname)) return true;
   return false;
 }
@@ -80,9 +80,9 @@ export function sanitizeAuthRedirectIntent(raw: unknown): {
 /**
  * OAuth / magic-link / password-reset redirect target.
  * - localhost → current origin
- * - www.hallaqi.app → apex (one SW / one host)
+ * - www.sallahi.app → apex (one SW / one host)
  * - ephemeral Vercel preview → current preview (so PR testing works IF allowlisted in Supabase)
- * - otherwise → canonical https://hallaqi.app
+ * - otherwise → canonical https://sallahi.app
  *
  * Never leave users on production `*.vercel.app` aliases (those look like "old preview").
  */
@@ -92,8 +92,8 @@ export function getAuthRedirectUrl(path = '/'): string {
     const normalized = path.startsWith('/') ? path : `/${path}`;
     const pathPart = normalized === '/' ? '/' : normalized;
 
-    if (host === 'www.hallaqi.app') {
-      return `https://hallaqi.app${pathPart}`;
+    if (host === 'www.sallahi.app') {
+      return `https://sallahi.app${pathPart}`;
     }
     if (isLocalHost(host) || isEphemeralVercelPreview(host)) {
       return `${window.location.origin}${pathPart}`;
@@ -105,7 +105,7 @@ export function getAuthRedirectUrl(path = '/'): string {
 export function getCanonicalOrigin(): string {
   if (typeof window !== 'undefined') {
     const host = window.location.hostname;
-    if (host === 'www.hallaqi.app') return 'https://hallaqi.app';
+    if (host === 'www.sallahi.app') return 'https://sallahi.app';
     if (isLocalHost(host) || isEphemeralVercelPreview(host)) return window.location.origin;
   }
   return getSiteUrl();
@@ -136,7 +136,7 @@ export function consumeAuthUrlError(): string | null {
     url.searchParams.delete('error_code');
     url.searchParams.delete('error_description');
     url.searchParams.delete('state');
-    url.searchParams.delete('hallaqi_refresh');
+    url.searchParams.delete('sallahi_refresh');
     window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
 
     if (err === 'server_error' || desc?.includes('server_error')) {
@@ -175,7 +175,7 @@ export function stripOAuthCallbackFromUrl(): boolean {
     url.searchParams.delete('error');
     url.searchParams.delete('error_code');
     url.searchParams.delete('error_description');
-    url.searchParams.delete('hallaqi_refresh');
+    url.searchParams.delete('sallahi_refresh');
     window.history.replaceState(
       window.history.state,
       '',

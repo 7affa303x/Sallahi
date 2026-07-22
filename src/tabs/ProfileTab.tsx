@@ -103,7 +103,7 @@ export default function ProfileTab() {
   const [loyaltySummary, setLoyaltySummary] = useState<{ points: number; tier: string }>({ points: 0, tier: 'bronze' });
   const [pane, setPane] = useState<'profile' | 'settings'>(() => {
     try {
-      return sessionStorage.getItem('hallaqi-profile-pane') === 'settings' ? 'settings' : 'profile';
+      return sessionStorage.getItem('sallahi-profile-pane') === 'settings' ? 'settings' : 'profile';
     } catch {
       return 'profile';
     }
@@ -111,7 +111,7 @@ export default function ProfileTab() {
 
   const switchPane = (next: 'profile' | 'settings') => {
     setPane(next);
-    try { sessionStorage.setItem('hallaqi-profile-pane', next); } catch { /* ignore */ }
+    try { sessionStorage.setItem('sallahi-profile-pane', next); } catch { /* ignore */ }
   };
 
   useEffect(() => {
@@ -593,7 +593,7 @@ export default function ProfileTab() {
                         const keys = await caches.keys();
                         await Promise.all(keys.map(key => caches.delete(key)));
                       }
-                      try { localStorage.removeItem('hallaqi-app-build-v1'); } catch { /* ignore */ }
+                      try { localStorage.removeItem('sallahi-app-build-v1'); } catch { /* ignore */ }
                       setActionMessage('تم مسح الذاكرة — جاري التحديث…');
                       window.setTimeout(() => window.location.reload(), 600);
                     } catch {
@@ -610,7 +610,7 @@ export default function ProfileTab() {
                       ));
                       const link = document.createElement('a');
                       link.href = url;
-                      link.download = `hallaqi-data-${new Date().toISOString().slice(0, 10)}.json`;
+                      link.download = `sallahi-data-${new Date().toISOString().slice(0, 10)}.json`;
                       link.click();
                       URL.revokeObjectURL(url);
                     } catch (err) {
@@ -632,11 +632,11 @@ export default function ProfileTab() {
                   if (item.id === 'changePassword') { navigate('forgot-password'); return; }
                   if (item.id === 'contactUs') {
                     const wa = getSupportWhatsAppUrl();
-                    window.location.href = wa || 'mailto:support@hallaqi.app';
+                    window.location.href = wa || 'mailto:support@sallahi.app';
                     return;
                   }
-                  if (item.id === 'reportBug') { window.location.href = 'mailto:support@hallaqi.app?subject=Hallaqi%20Bug%20Report'; return; }
-                  if (item.id === 'featureRequest') { window.location.href = 'mailto:support@hallaqi.app?subject=Hallaqi%20Feature%20Request'; return; }
+                  if (item.id === 'reportBug') { window.location.href = 'mailto:support@sallahi.app?subject=Sallahi%20Bug%20Report'; return; }
+                  if (item.id === 'featureRequest') { window.location.href = 'mailto:support@sallahi.app?subject=Sallahi%20Feature%20Request'; return; }
                   if (item.id === 'editProfile') {
                     setEditSection('photos');
                     setSubPage('edit-profile');
@@ -793,7 +793,7 @@ function SecuritySettings({ onBack }: { onBack: () => void }) {
     try {
       const { data, error: enrollError } = await supabase.auth.mfa.enroll({
         factorType: 'totp',
-        friendlyName: 'Hallaqi Authenticator',
+        friendlyName: 'Sallahi Authenticator',
       });
       if (enrollError) throw enrollError;
       setEnrollment({
@@ -934,7 +934,7 @@ function LegalPage({ onBack, kind }: { onBack: () => void; kind: 'privacy' | 'te
         ['البيانات التي نجمعها', 'بيانات الحساب (الاسم، البريد، الهاتف)، الحجوزات، الموقع الاختياري، صور الملف/المحفظة، وبيانات الاستخدام لتحسين الخدمة.'],
         ['كيفية الاستخدام', 'نشغّل الحجز والتواصل ومنع الاحتيال، ونفعّل مساعد AI عبر مزودين عند تفعيل الميزة، دون بيع بياناتك الشخصية.'],
         ['المدفوعات', 'الإطلاق الناعم نقدي عند الزيارة فقط. لا نخزّن بيانات بطاقة. الدفع الإلكتروني (CCP/بطاقة) غير مفعّل حالياً.'],
-        ['السوق الخارجي', 'عند زيارة متجر خارجي (Visit Store) تغادر Hallaqi؛ سياسة ذلك الموقع منفصلة عنّا.'],
+        ['السوق الخارجي', 'عند زيارة متجر خارجي (Visit Store) تغادر Sallahi؛ سياسة ذلك الموقع منفصلة عنّا.'],
         ['حقوقك', 'يمكنك طلب تصدير بياناتك أو حذف حسابك من الإعدادات. للاستفسار: عبر الدعم داخل التطبيق أو واتساب إن وُجد.'],
         ['ملفات الارتباط والتحليلات', 'قد نستخدم أدوات تحليل (مثل Vercel Analytics) لقياس الأداء دون تحديد هوية شخصية قدر الإمكان.'],
       ],
@@ -954,7 +954,7 @@ function LegalPage({ onBack, kind }: { onBack: () => void; kind: 'privacy' | 'te
       title: 'التراخيص مفتوحة المصدر',
       sections: [
         ['التقنيات', 'React وVite وSupabase وTailwind CSS وLucide وVercel AI SDK ومكتباتها وفق تراخيصها الأصلية.'],
-        ['العلامة', 'اسم وشعار Hallaqi وأصوله البصرية ملك للمنتج ولا تشملها تراخيص مكتبات البرمجيات.'],
+        ['العلامة', 'اسم وشعار Sallahi وأصوله البصرية ملك للمنتج ولا تشملها تراخيص مكتبات البرمجيات.'],
       ],
     },
   }[kind];
@@ -1084,7 +1084,7 @@ function InformationPage({ onBack, kind }: { onBack: () => void; kind: 'help' | 
             <div className="rounded-2xl border p-4" style={{ backgroundColor: themeConfig.colors.surface, borderColor: themeConfig.colors.border }}>
               <h3 className="font-bold text-sm" style={{ color: themeConfig.colors.text }}>الدعم والتواصل</h3>
               <p className="text-xs mt-2 leading-relaxed" style={{ color: themeConfig.colors.textMuted }}>
-                راسلنا على <a href="mailto:support@hallaqi.app" className="font-bold underline" style={{ color: themeConfig.colors.primary }}>support@hallaqi.app</a>.
+                راسلنا على <a href="mailto:support@sallahi.app" className="font-bold underline" style={{ color: themeConfig.colors.primary }}>support@sallahi.app</a>.
                 {isWhatsAppSupportConfigured() ? (
                   <>{' '}أو عبر <a href={getSupportWhatsAppUrl() || '#'} className="font-bold underline" style={{ color: themeConfig.colors.primary }}>واتساب الدعم</a>.</>
                 ) : (
@@ -1101,16 +1101,16 @@ function InformationPage({ onBack, kind }: { onBack: () => void; kind: 'help' | 
         ) : (
           <>
             <div className="rounded-2xl border p-5 text-center" style={{ backgroundColor: themeConfig.colors.surface, borderColor: themeConfig.colors.border }}>
-              <img src="/logo-icon.png" alt="Hallaqi" className="w-20 h-20 rounded-2xl mx-auto" />
-              <h3 className="font-black text-lg mt-3" style={{ color: themeConfig.colors.text }}>Hallaqi — حلاقي</h3>
+              <img src="/logo-icon.png" alt="Sallahi" className="w-20 h-20 rounded-2xl mx-auto" />
+              <h3 className="font-black text-lg mt-3" style={{ color: themeConfig.colors.text }}>Sallahi — حلاقي</h3>
               <p className="text-xs mt-2 leading-relaxed" style={{ color: themeConfig.colors.textMuted }}>منصة جزائرية للحجز والسوق والمنتدى ومساعد AI — تربط العملاء بالحلاقين والمتاجر والشركات والأطباء.</p>
               <p className="text-[11px] mt-4" style={{ color: themeConfig.colors.textMuted }}>الإصدار 12.1.0 · إطلاق ناعم في الجزائر</p>
             </div>
             <div className="rounded-2xl border p-4" style={{ backgroundColor: themeConfig.colors.surface, borderColor: themeConfig.colors.border }}>
               <h3 className="font-bold text-sm" style={{ color: themeConfig.colors.text }}>اتصل بنا</h3>
               <p className="text-xs mt-2 leading-6" style={{ color: themeConfig.colors.textMuted }}>
-                البريد: support@hallaqi.app<br />
-                الموقع: https://hallaqi.app<br />
+                البريد: support@sallahi.app<br />
+                الموقع: https://sallahi.app<br />
                 الجزائر
               </p>
             </div>
@@ -1118,7 +1118,7 @@ function InformationPage({ onBack, kind }: { onBack: () => void; kind: 'help' | 
               <h3 className="font-bold text-sm" style={{ color: themeConfig.colors.text }}>إشعار قانوني (Mentions)</h3>
               <p className="text-xs mt-2 leading-6" style={{ color: themeConfig.colors.textMuted }}>
                 خدمة رقمية لإدارة الحجوزات والاكتشاف. الدفع النقدي عند الزيارة هو الافتراضي في الإطلاق الناعم.
-                سياسة الخصوصية وشروط الاستخدام متاحة من الملف الشخصي. للاستفسارات القانونية: support@hallaqi.app.
+                سياسة الخصوصية وشروط الاستخدام متاحة من الملف الشخصي. للاستفسارات القانونية: support@sallahi.app.
               </p>
             </div>
           </>

@@ -6,7 +6,7 @@ export async function GET() {
   return Response.json(
     {
       ok: true,
-      service: 'hallaqi',
+      service: 'sallahi',
       version: '12.1.0',
       ts: new Date().toISOString(),
     },

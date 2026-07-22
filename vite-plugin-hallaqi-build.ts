@@ -1,31 +1,31 @@
 import type { Plugin } from 'vite';
 
 /** Unique id per deploy — drives automatic client cache busting. */
-export function resolveHallaqiBuildId(): string {
+export function resolveSallahiBuildId(): string {
   const sha = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA;
   if (sha && sha.length >= 7) return sha.slice(0, 12);
   return `dev-${Date.now().toString(36)}`;
 }
 
-export function hallaqiBuildPlugin(buildId = resolveHallaqiBuildId()): Plugin {
+export function sallahiBuildPlugin(buildId = resolveSallahiBuildId()): Plugin {
   return {
-    name: 'hallaqi-build-id',
+    name: 'sallahi-build-id',
     config() {
       return {
         define: {
-          __HALLAQI_BUILD_ID__: JSON.stringify(buildId),
+          __SALLAHI_BUILD_ID__: JSON.stringify(buildId),
         },
       };
     },
     transformIndexHtml(html) {
-      const withMeta = html.includes('<!-- HALLAQI_BUILD -->')
+      const withMeta = html.includes('<!-- SALLAHI_BUILD -->')
         ? html.replace(
-          '<!-- HALLAQI_BUILD -->',
-          `<meta name="hallaqi-build" content="${buildId}" />`,
+          '<!-- SALLAHI_BUILD -->',
+          `<meta name="sallahi-build" content="${buildId}" />`,
         )
         : html.replace(
           '<meta charset="UTF-8" />',
-          `<meta charset="UTF-8" />\n    <meta name="hallaqi-build" content="${buildId}" />`,
+          `<meta charset="UTF-8" />\n    <meta name="sallahi-build" content="${buildId}" />`,
         );
 
       return withMeta

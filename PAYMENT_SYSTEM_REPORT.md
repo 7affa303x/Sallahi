@@ -1,4 +1,4 @@
-# Hallaqi Payment System - Implementation Report
+# Sallahi Payment System - Implementation Report
 
 ## Summary
 

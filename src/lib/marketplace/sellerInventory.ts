@@ -7,8 +7,8 @@ import type {
 import { MARKETPLACE_PREMIUM_LISTING_CAP } from '@/types/marketplace';
 import { marketplacePlans } from '@/data/marketplaceSeed';
 
-const PRODUCTS_KEY = 'hallaqi-seller-products';
-const PLACEMENTS_KEY = 'hallaqi-seller-placement-requests';
+const PRODUCTS_KEY = 'sallahi-seller-products';
+const PLACEMENTS_KEY = 'sallahi-seller-placement-requests';
 
 export interface SellerPlacementRequest {
   id: string;

@@ -1,5 +1,5 @@
 /**
- * Hallaqi - Skeleton Loaders
+ * Sallahi - Skeleton Loaders
  * Shimmer loading states for better perceived performance
  */
 import { memo } from 'react';

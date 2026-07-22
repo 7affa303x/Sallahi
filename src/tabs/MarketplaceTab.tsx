@@ -620,7 +620,7 @@ export default function MarketplaceTab() {
       </section>
 
       <p className="text-center text-[10px] mt-6 px-6 pb-4" style={{ color: themeConfig.colors.textMuted }}>
-        Hallaqi منصة اكتشاف وإعلان فقط — الشراء يتم عبر موقع المتجر. لا عمولات عند الإطلاق.
+        Sallahi منصة اكتشاف وإعلان فقط — الشراء يتم عبر موقع المتجر. لا عمولات عند الإطلاق.
       </p>
     </div>
   );

@@ -1,6 +1,6 @@
-# Hallaqi Supabase Backend
+# Sallahi Supabase Backend
 
-Supabase backend configuration for the official Hallaqi production project
+Supabase backend configuration for the official Sallahi production project
 `cdwzbtjwqybnahhbhldy`.
 
 ## Setup Order

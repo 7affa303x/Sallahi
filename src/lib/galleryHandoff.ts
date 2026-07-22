@@ -2,7 +2,7 @@
  * Persist gallery → AI handoff across screen unmounts.
  * Uses sessionStorage + data URL so the preview survives navigation.
  */
-const KEY = 'hallaqi-gallery-handoff-v1';
+const KEY = 'sallahi-gallery-handoff-v1';
 
 export interface GalleryHandoff {
   dataUrl: string;

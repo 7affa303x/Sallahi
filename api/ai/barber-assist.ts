@@ -2,8 +2,8 @@ import { APICallError } from 'ai';
 import { z } from 'zod';
 import { authenticateSupabaseRequest, consumeAiQuota } from '../_lib/auth.js';
 import {
-  buildHallaqiAiContext,
-  toHallaqiSystemPrompt,
+  buildSallahiAiContext,
+  toSallahiSystemPrompt,
 } from '../_lib/ai-context.js';
 import {
   aiUnavailableMessage,
@@ -57,8 +57,8 @@ export async function POST(request: Request) {
     return Response.json({ code: 'AI_RATE_LIMITED' }, { status: 429 });
   }
 
-  const hallaqiContext = await buildHallaqiAiContext(user);
-  const identityBlock = toHallaqiSystemPrompt(hallaqiContext, 'barber-assist');
+  const sallahiContext = await buildSallahiAiContext(user);
+  const identityBlock = toSallahiSystemPrompt(sallahiContext, 'barber-assist');
 
   const intentHints: Record<string, string> = {
     client_brief: 'Summarize what the barber should know before serving this client.',
@@ -72,7 +72,7 @@ export async function POST(request: Request) {
     const { object, usage } = await generateStructuredObject({
       model: textModel,
       schema: responseSchema,
-      schemaName: 'hallaqi_barber_assist',
+      schemaName: 'sallahi_barber_assist',
       schemaDescription: '{"answer":"string","suggestedActions":["string"],"messageDraft":"string optional"}',
       instructions: [
         identityBlock,

@@ -117,7 +117,7 @@ export const marketplaceSellers: MarketplaceSeller[] = [
     logoUrl: logo('1585744536616-5b0c2c3f1f3d'),
     coverUrl: cover('1622286342621-4bd786c2447c'),
     shortDescription: 'منتجات عناية بالشعر واللحية من الجزائر.',
-    about: 'متجر متخصص في منتجات الصالونات الاحترافية مع توصيل لعدة ولايات. Hallaqi منصة اكتشاف فقط — الشراء عبر موقعنا.',
+    about: 'متجر متخصص في منتجات الصالونات الاحترافية مع توصيل لعدة ولايات. Sallahi منصة اكتشاف فقط — الشراء عبر موقعنا.',
     websiteUrl: 'https://example.com/atlas-care',
     contactEmail: 'atlas@example.com',
     contactPhone: '+213555000111',

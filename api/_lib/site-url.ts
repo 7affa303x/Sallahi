@@ -1,6 +1,6 @@
 /** Server-safe site URL (API routes). Prefer custom domain for SEO. */
 
-const DEFAULT_SITE_URL = 'https://hallaqi.app';
+const DEFAULT_SITE_URL = 'https://sallahi.app';
 
 export function getSiteUrl(): string {
   const raw = (process.env.VITE_SITE_URL || process.env.SITE_URL || DEFAULT_SITE_URL)

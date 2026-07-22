@@ -2,8 +2,8 @@ import { APICallError } from 'ai';
 import { z } from 'zod';
 import { authenticateSupabaseRequest, consumeAiQuota } from '../_lib/auth.js';
 import {
-  buildHallaqiAiContext,
-  toHallaqiSystemPrompt,
+  buildSallahiAiContext,
+  toSallahiSystemPrompt,
   type ClientSiteContext,
 } from '../_lib/ai-context.js';
 import {
@@ -63,21 +63,21 @@ export async function POST(request: Request) {
   }
 
   const siteContext = parsed.data.siteContext as ClientSiteContext | undefined;
-  const hallaqiContext = await buildHallaqiAiContext(user, siteContext);
-  const identityBlock = toHallaqiSystemPrompt(hallaqiContext, 'advice');
+  const sallahiContext = await buildSallahiAiContext(user, siteContext);
+  const identityBlock = toSallahiSystemPrompt(sallahiContext, 'advice');
 
   try {
     const { object, usage } = await generateStructuredObject({
       model: textModel,
       schema: responseSchema,
-      schemaName: 'hallaqi_grooming_advice',
+      schemaName: 'sallahi_grooming_advice',
       schemaDescription: '{"answer":"string","suggestedServices":["string"],"cautions":["string"]}',
       instructions: [
         identityBlock,
-        'Primary mode: practical grooming advice grounded in Hallaqi context above.',
+        'Primary mode: practical grooming advice grounded in Sallahi context above.',
         'When relevant, suggest booking via تبويب الحجز or name a barber from the catalog list.',
         'Off-topic questions (sports, news, trivia, jokes, general knowledge): NEVER refuse or say the question is outside grooming.',
-        'Instead answer in 1–2 Arabic sentences: real fact + mandatory witty barber/salon/Hallaqi metaphor (not a dry fact alone).',
+        'Instead answer in 1–2 Arabic sentences: real fact + mandatory witty barber/salon/Sallahi metaphor (not a dry fact alone).',
         'Example tone: "من ربح كأس العالم؟ → اللي خرج من الصالون بقصة بطولية… الأرجنتين!" (keep the true answer clear).',
         'Do NOT end with a lecture that you only do grooming; stay playful and helpful.',
         'suggestedServices: up to 4 short salon service names in Arabic when the question is grooming-related; otherwise [] or one playful related service max.',

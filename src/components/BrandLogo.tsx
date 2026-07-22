@@ -18,7 +18,7 @@ export default function BrandLogo({
   return (
     <img
       src={sources[variant]}
-      alt="Hallaqi"
+      alt="Sallahi"
       className={`object-contain bg-white ${variant === 'wordmark' ? 'rounded-xl' : 'rounded-lg'} ${className}`}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"

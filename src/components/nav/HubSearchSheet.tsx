@@ -87,7 +87,7 @@ export default function HubSearchSheet({ open, onClose }: Props) {
       return;
     }
     if (t.kind === 'profile-settings') {
-      try { sessionStorage.setItem('hallaqi-profile-pane', 'settings'); } catch { /* ignore */ }
+      try { sessionStorage.setItem('sallahi-profile-pane', 'settings'); } catch { /* ignore */ }
       setActiveTab('profile');
       return;
     }
@@ -96,7 +96,7 @@ export default function HubSearchSheet({ open, onClose }: Props) {
         navigate('login');
         return;
       }
-      try { sessionStorage.setItem('hallaqi-profile-pane', 'settings'); } catch { /* ignore */ }
+      try { sessionStorage.setItem('sallahi-profile-pane', 'settings'); } catch { /* ignore */ }
       setActiveTab('profile');
       // Soft confirm via settings bottom — or logout directly for search intent
       const ok = window.confirm('هل تريد تسجيل الخروج؟');

@@ -22,10 +22,10 @@ export default function ReferralsPage() {
   };
 
   const shareCode = async () => {
-    const text = `انضم إلى حلاقي بكودي: ${code}\nhttps://hallaqi.app`;
+    const text = `انضم إلى حلاقي بكودي: ${code}\nhttps://sallahi.app`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'حلاقي', text, url: 'https://hallaqi.app' });
+        await navigator.share({ title: 'حلاقي', text, url: 'https://sallahi.app' });
         shareReferral();
         return;
       }

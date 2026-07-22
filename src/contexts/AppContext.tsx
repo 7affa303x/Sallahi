@@ -48,7 +48,7 @@ const convertProfileToUser = (profile: Profile): User => ({
   bookings: [],
   savedBarbers: [],
   notificationsEnabled: true,
-  theme: 'hallaqi',
+  theme: 'sallahi',
   language: 'ar',
   isSubscribed: false,
   badges: [],
@@ -111,7 +111,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setScreen('home');
     setScreenParams(undefined);
     setHistory([{ screen: 'home' }]);
-    window.history.replaceState({ hallaqi: true, tab }, '', '/');
+    window.history.replaceState({ sallahi: true, tab }, '', '/');
     scrollToTop();
   }, []);
 
@@ -185,14 +185,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
         : undefined;
       setScreenParams(homeParams);
       setHistory([{ screen: 'home', params: homeParams }]);
-      window.history.replaceState({ hallaqi: true, tab }, '', '/');
+      window.history.replaceState({ sallahi: true, tab }, '', '/');
       scrollToTop();
       return;
     }
     setScreen(nextScreen);
     setScreenParams(params);
     setHistory(prev => [...prev, { screen: nextScreen, params }]);
-    window.history.pushState({ hallaqi: true, screen: nextScreen }, '', screenUrl(nextScreen, params));
+    window.history.pushState({ sallahi: true, screen: nextScreen }, '', screenUrl(nextScreen, params));
     scrollToTop();
   }, []);
 
@@ -202,7 +202,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         // Never no-op: fall back to home tabs (deep links / empty stack)
         setScreen('home');
         setScreenParams(undefined);
-        window.history.replaceState({ hallaqi: true }, '', '/');
+        window.history.replaceState({ sallahi: true }, '', '/');
         scrollToTop();
         return [{ screen: 'home' }];
       }
@@ -211,7 +211,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setScreen(last.screen);
       setScreenParams(last.params);
       // replaceState avoids back-button loops created by pushState-on-back
-      window.history.replaceState({ hallaqi: true, screen: last.screen }, '', screenUrl(last.screen, last.params));
+      window.history.replaceState({ sallahi: true, screen: last.screen }, '', screenUrl(last.screen, last.params));
       scrollToTop();
       return next;
     });
@@ -245,9 +245,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!appUser) return;
-    const serialized = sessionStorage.getItem('hallaqi-auth-redirect');
+    const serialized = sessionStorage.getItem('sallahi-auth-redirect');
     if (!serialized) return;
-    sessionStorage.removeItem('hallaqi-auth-redirect');
+    sessionStorage.removeItem('sallahi-auth-redirect');
     try {
       const intent = sanitizeAuthRedirectIntent(JSON.parse(serialized));
       if (!intent) return;
@@ -277,7 +277,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [appUser, screen]);
 
   /* ---- Theme ---- */
-  const [currentTheme, setCurrentTheme] = useState<ThemeName>(globalTheme || 'hallaqi');
+  const [currentTheme, setCurrentTheme] = useState<ThemeName>(globalTheme || 'sallahi');
   const [animationStyle, setAnimationStyle] = useState<AnimationStyle>(globalAnimation || 'modern');
 
   const setTheme = useCallback((theme: ThemeName) => {
@@ -448,7 +448,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<AppSettings>(() => {
     const prefs = (() => {
       try {
-        const raw = localStorage.getItem('hallaqi-locale-prefs-v1');
+        const raw = localStorage.getItem('sallahi-locale-prefs-v1');
         return raw ? JSON.parse(raw) as { countryCode?: string; currencyCode?: string; language?: 'ar' | 'fr' | 'en' } : {};
       } catch {
         return {};
@@ -461,7 +461,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       countryCode: prefs.countryCode || 'DZ',
       currencyCode: prefs.currencyCode || 'DZD',
       discoveryWilaya: (() => {
-        try { return localStorage.getItem('hallaqi-discovery-wilaya') || ''; } catch { return ''; }
+        try { return localStorage.getItem('sallahi-discovery-wilaya') || ''; } catch { return ''; }
       })(),
       notifications: { pushEnabled: true, emailEnabled: true, smsEnabled: false, bookingReminders: true, promotions: true, forumReplies: true, competitionUpdates: true, newFollowers: true },
       privacy: { profileVisible: true, showLocation: true, showBookings: false, allowMessages: 'all' },
@@ -474,8 +474,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.fontSize = settings.accessibility.fontSize;
-    root.classList.toggle('hallaqi-high-contrast', settings.accessibility.highContrast);
-    root.classList.toggle('hallaqi-reduce-motion', settings.accessibility.reduceMotion);
+    root.classList.toggle('sallahi-high-contrast', settings.accessibility.highContrast);
+    root.classList.toggle('sallahi-reduce-motion', settings.accessibility.reduceMotion);
     root.lang = settings.language;
     root.dir = settings.language === 'ar' ? 'rtl' : 'ltr';
   }, [settings.accessibility, settings.language]);
@@ -487,14 +487,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSettings(prev => {
       const updated = { ...prev, ...newSettings };
       try {
-        localStorage.setItem('hallaqi-locale-prefs-v1', JSON.stringify({
+        localStorage.setItem('sallahi-locale-prefs-v1', JSON.stringify({
           language: updated.language,
           countryCode: updated.countryCode,
           currencyCode: updated.currencyCode,
         }));
         if (typeof updated.discoveryWilaya === 'string') {
-          if (updated.discoveryWilaya) localStorage.setItem('hallaqi-discovery-wilaya', updated.discoveryWilaya);
-          else localStorage.removeItem('hallaqi-discovery-wilaya');
+          if (updated.discoveryWilaya) localStorage.setItem('sallahi-discovery-wilaya', updated.discoveryWilaya);
+          else localStorage.removeItem('sallahi-discovery-wilaya');
         }
       } catch { /* ignore */ }
       if (appUser && isSupabaseConfigured() && !isDeveloperMode) {
@@ -523,7 +523,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             discoveryWilaya: saved.discoveryWilaya !== undefined ? saved.discoveryWilaya : prev.discoveryWilaya,
           }));
           if (saved.discoveryWilaya) {
-            try { localStorage.setItem('hallaqi-discovery-wilaya', saved.discoveryWilaya); } catch { /* ignore */ }
+            try { localStorage.setItem('sallahi-discovery-wilaya', saved.discoveryWilaya); } catch { /* ignore */ }
           }
         }
       })

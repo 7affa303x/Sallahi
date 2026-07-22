@@ -206,14 +206,14 @@ button, nav, .no-select {
 /* ====== RESPONSIVE SHELL ====== */
 /* Real desktops only: centered phone column. Phones stay full-bleed. */
 @media (min-width: 1024px) {
-  html:not(.hallaqi-mobile-shell) #main-content {
+  html:not(.sallahi-mobile-shell) #main-content {
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 80%, transparent);
   }
 }
 
 /* Phones / Desktop-Site spoofing: always full-bleed mobile shell */
-html.hallaqi-mobile-shell #main-content,
-html.hallaqi-mobile-shell [data-mobile-shell] {
+html.sallahi-mobile-shell #main-content,
+html.sallahi-mobile-shell [data-mobile-shell] {
   max-width: none !important;
   width: 100% !important;
   margin-left: 0 !important;

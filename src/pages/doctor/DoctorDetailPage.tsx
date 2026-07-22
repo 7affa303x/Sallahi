@@ -79,7 +79,7 @@ export default function DoctorDetailPage() {
             style={{ backgroundColor: `${themeConfig.colors.warning}10`, borderColor: `${themeConfig.colors.warning}40` }}>
             <AlertTriangle size={16} className="shrink-0 mt-0.5" style={{ color: themeConfig.colors.warning }} />
             <p className="text-[11px] leading-5" style={{ color: themeConfig.colors.text }}>
-              تنويه: المحتوى استشاري عام فقط. التطبيق وذكاء Hallaqi الاصطناعي لا يقدّمان تشخيصاً طبياً ولا يستبدلان زيارة الطبيب.
+              تنويه: المحتوى استشاري عام فقط. التطبيق وذكاء Sallahi الاصطناعي لا يقدّمان تشخيصاً طبياً ولا يستبدلان زيارة الطبيب.
             </p>
           </div>
 

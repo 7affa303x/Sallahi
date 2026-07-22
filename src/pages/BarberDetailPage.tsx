@@ -121,13 +121,13 @@ export default function BarberDetailPage() {
   useEffect(() => {
     if (!barber) return;
     const previousTitle = document.title;
-    document.title = `${barber.name} — حجز حلاق عبر Hallaqi`;
+    document.title = `${barber.name} — حجز حلاق عبر Sallahi`;
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     const previousDescription = description?.content;
     if (description) description.content = `احجز خدمات ${barber.name} في ${barber.wilaya}. التقييم ${barber.rating} من 5.`;
     const script = document.createElement('script');
     script.type = 'application/ld+json';
-    script.id = 'hallaqi-local-business';
+    script.id = 'sallahi-local-business';
     script.text = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'HairSalon',
@@ -207,7 +207,7 @@ export default function BarberDetailPage() {
   const shareBarber = async () => {
     const url = `${window.location.origin}/barber/${barber.id}`;
     try {
-      if (navigator.share) await navigator.share({ title: barber.name, text: `احجز مع ${barber.name} عبر Hallaqi`, url });
+      if (navigator.share) await navigator.share({ title: barber.name, text: `احجز مع ${barber.name} عبر Sallahi`, url });
       else await navigator.clipboard.writeText(url);
     } catch {
       // The native share sheet may be dismissed by the user.
@@ -373,10 +373,10 @@ export default function BarberDetailPage() {
           <motion.div initial={{ scale: 0.8 }} animate={{ scale: 1 }} className="p-6 rounded-3xl bg-white max-w-xs w-full text-center" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-center gap-2 mb-4">
               <BrandLogo className="w-7 h-7" />
-              <span className="text-sm font-bold" style={{ color: themeConfig.colors.primary }}>HALLAQI</span>
+              <span className="text-sm font-bold" style={{ color: themeConfig.colors.primary }}>SALLAHI</span>
             </div>
             <div className="p-3 rounded-2xl inline-block" style={{ backgroundColor: themeConfig.colors.background }}>
-              <QRCodeSVG value={`https://www.hallaqi.app/barber/${barber.id}`} size={180} bgColor="#FFFFFF" fgColor={themeConfig.colors.primary} level="H"
+              <QRCodeSVG value={`https://www.sallahi.app/barber/${barber.id}`} size={180} bgColor="#FFFFFF" fgColor={themeConfig.colors.primary} level="H"
                 imageSettings={{ src: '/logo-symbol.png', height: 36, width: 36, excavate: true }} />
             </div>
             <h3 className="text-base font-bold mt-3" style={{ color: themeConfig.colors.text }}>{barber.name}</h3>

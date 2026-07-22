@@ -1,10 +1,10 @@
 import type { AuthenticatedUser } from './auth.js';
 import {
-  HALLAQI_AI_RULES,
-  HALLAQI_FAQ,
-  HALLAQI_FEATURES,
-  HALLAQI_IDENTITY,
-  HALLAQI_PAUSED_AT_LAUNCH,
+  SALLAHI_AI_RULES,
+  SALLAHI_FAQ,
+  SALLAHI_FEATURES,
+  SALLAHI_IDENTITY,
+  SALLAHI_PAUSED_AT_LAUNCH,
   MARKETPLACE_CATEGORY_SAMPLES,
   SERVICE_CATEGORY_LABELS,
 } from './ai-identity.js';
@@ -32,8 +32,8 @@ export interface ClientSiteContext {
   recentBarberNames?: string[];
 }
 
-export interface HallaqiAiContext {
-  identity: typeof HALLAQI_IDENTITY;
+export interface SallahiAiContext {
+  identity: typeof SALLAHI_IDENTITY;
   user?: {
     id: string;
     displayName?: string;
@@ -46,10 +46,10 @@ export interface HallaqiAiContext {
   clientHints?: ClientSiteContext;
 }
 
-export async function buildHallaqiAiContext(
+export async function buildSallahiAiContext(
   user: AuthenticatedUser,
   clientHints?: ClientSiteContext,
-): Promise<HallaqiAiContext> {
+): Promise<SallahiAiContext> {
   const [profile, marketplace] = await Promise.all([
     fetchUserProfile(user.accessToken),
     fetchMarketplaceSnapshot(),
@@ -65,7 +65,7 @@ export async function buildHallaqiAiContext(
   });
 
   return {
-    identity: HALLAQI_IDENTITY,
+    identity: SALLAHI_IDENTITY,
     user: profile
       ? {
           id: profile.id,
@@ -93,23 +93,23 @@ function formatBarberLine(barber: CatalogProfessional | ClientBarberHint, source
   return `- ${hint.name}${hint.city ? ` | ${hint.city}` : ''}${hint.rating ? ` | تقييم ${hint.rating}` : ''}${svc ? ` | خدمات: ${svc}` : ''}${reasons ? ` | (${reasons})` : ''}${hint.id ? ` | id:${hint.id}` : ''} [${source}]`;
 }
 
-export function toHallaqiSystemPrompt(ctx: HallaqiAiContext, mode: 'advice' | 'barber-assist' = 'advice'): string {
+export function toSallahiSystemPrompt(ctx: SallahiAiContext, mode: 'advice' | 'barber-assist' = 'advice'): string {
   const lines: string[] = [
-    `=== هوية Hallaqi ===`,
-    `${HALLAQI_IDENTITY.nameAr} (${HALLAQI_IDENTITY.nameEn}) — ${HALLAQI_IDENTITY.taglineAr}`,
-    `الموقع: ${HALLAQI_IDENTITY.siteUrl} | الدعم: ${HALLAQI_IDENTITY.supportEmail} | الإصدار ${HALLAQI_IDENTITY.version}`,
+    `=== هوية Sallahi ===`,
+    `${SALLAHI_IDENTITY.nameAr} (${SALLAHI_IDENTITY.nameEn}) — ${SALLAHI_IDENTITY.taglineAr}`,
+    `الموقع: ${SALLAHI_IDENTITY.siteUrl} | الدعم: ${SALLAHI_IDENTITY.supportEmail} | الإصدار ${SALLAHI_IDENTITY.version}`,
     '',
     'قواعد المساعد:',
-    ...HALLAQI_AI_RULES.map(rule => `• ${rule}`),
+    ...SALLAHI_AI_RULES.map(rule => `• ${rule}`),
     '',
     'ميزات المنصة:',
-    ...HALLAQI_FEATURES.map(f => `• ${f}`),
+    ...SALLAHI_FEATURES.map(f => `• ${f}`),
     '',
     'متوقف عند الإطلاق (لا تعد به):',
-    ...HALLAQI_PAUSED_AT_LAUNCH.map(f => `• ${f}`),
+    ...SALLAHI_PAUSED_AT_LAUNCH.map(f => `• ${f}`),
     '',
     'أسئلة شائعة:',
-    ...HALLAQI_FAQ.map(item => `• ${item.q} → ${item.a}`),
+    ...SALLAHI_FAQ.map(item => `• ${item.q} → ${item.a}`),
   ];
 
   if (ctx.user?.displayName || ctx.user?.city || ctx.user?.role) {
@@ -139,7 +139,7 @@ export function toHallaqiSystemPrompt(ctx: HallaqiAiContext, mode: 'advice' | 'b
   }
 
   if (ctx.catalog.length > 0) {
-    lines.push('', '=== حلاقون نشطون على Hallaqi (بيانات حقيقية) ===');
+    lines.push('', '=== حلاقون نشطون على Sallahi (بيانات حقيقية) ===');
     ctx.catalog.slice(0, 8).forEach(b => lines.push(formatBarberLine(b, 'catalog')));
     lines.push('عند اقتراح حجز، اذكر اسماً من القائمة أعلاه إن وُجد مناسباً.');
   }
@@ -157,11 +157,11 @@ export function toHallaqiSystemPrompt(ctx: HallaqiAiContext, mode: 'advice' | 'b
   }
 
   if (mode === 'barber-assist') {
-    lines.push('', 'أنت تساعد حلاقاً/صالوناً على Hallaqi — ركّز على التشغيل والعملاء والردود المهنية.');
+    lines.push('', 'أنت تساعد حلاقاً/صالوناً على Sallahi — ركّز على التشغيل والعملاء والردود المهنية.');
   } else {
     lines.push(
       '',
-      'أجب كمساعد Hallaqi للعميل — اربط النصيحة بالمنصة عندما يكون ذلك مفيداً (حجز، حلاق، سوق).',
+      'أجب كمساعد Sallahi للعميل — اربط النصيحة بالمنصة عندما يكون ذلك مفيداً (حجز، حلاق، سوق).',
       'الأسئلة خارج العناية: أجب بذكاء ومرح بأسلوب حلاقي دون رفض؛ اجعل الإجابة الحقيقية واضحة.',
     );
   }

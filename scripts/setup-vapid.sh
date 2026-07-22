@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Generate and sync VAPID keys for Hallaqi Web Push.
+# Generate and sync VAPID keys for Sallahi Web Push.
 #
 # VAPID is split across two places (by design):
 #   Vercel  → VITE_VAPID_PUBLIC_KEY   (browser subscribe)
@@ -29,8 +29,8 @@ if [[ -f "$LOCAL_ENV" ]]; then
 fi
 
 PROJECT_REF="${SUPABASE_PROJECT_REF:-cdwzbtjwqybnahhbhldy}"
-VERCEL_PROJECT="${VERCEL_PROJECT:-hallaqi}"
-VAPID_SUBJECT="${VAPID_SUBJECT:-mailto:support@hallaqi.app}"
+VERCEL_PROJECT="${VERCEL_PROJECT:-sallahi}"
+VAPID_SUBJECT="${VAPID_SUBJECT:-mailto:support@sallahi.app}"
 
 require() {
   [[ -n "${!1:-}" ]] || { echo "ERROR: Missing $1" >&2; exit 1; }

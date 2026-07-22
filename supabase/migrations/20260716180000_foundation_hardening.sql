@@ -1,4 +1,4 @@
--- Hallaqi production foundation hardening.
+-- Sallahi production foundation hardening.
 -- This migration is intentionally additive and idempotent so it can reconcile
 -- the documented schema with the official production project safely.
 

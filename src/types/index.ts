@@ -277,7 +277,7 @@ export type ThemeName =
   | 'dark'
   | 'gold'
   | 'neon'
-  | 'hallaqi';
+  | 'sallahi';
 
 export type AnimationStyle = 'smooth' | 'modern' | 'digital' | 'bouncy' | 'minimal';
 

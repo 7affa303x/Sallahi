@@ -22,7 +22,7 @@ describe('deviceStorage marketplace saves', () => {
   });
 
   it('ignores corrupt localStorage JSON', () => {
-    localStorage.setItem('hallaqi-marketplace-saves', '{not-json');
+    localStorage.setItem('sallahi-marketplace-saves', '{not-json');
     expect(getMarketplaceSavedIds()).toEqual([]);
   });
 });

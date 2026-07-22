@@ -44,7 +44,7 @@ async function supabaseTable(table, key) {
 }
 
 async function main() {
-  console.log('=== Hallaqi credential verification ===\n');
+  console.log('=== Sallahi credential verification ===\n');
 
   if (!supabaseUrl || supabaseUrl.includes('your-project')) {
     await check('Supabase URL', false, 'VITE_SUPABASE_URL not set or still placeholder');

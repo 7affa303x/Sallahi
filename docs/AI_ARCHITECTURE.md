@@ -1,6 +1,6 @@
-# Hallaqi Intelligence Architecture
+# Sallahi Intelligence Architecture
 
-Hallaqi separates reliable decision support from optional generative AI.
+Sallahi separates reliable decision support from optional generative AI.
 Recommendations and scheduling must continue working when every external model
 provider is unavailable.
 
@@ -76,7 +76,7 @@ Daily quotas (Postgres `consume_ai_quota`):
 ## Safety boundary
 
 The style-image endpoint generates generic adult hairstyle references only. It
-does not accept faces. Face-based virtual try-on remains blocked until Hallaqi
+does not accept faces. Face-based virtual try-on remains blocked until Sallahi
 defines explicit consent, private storage, retention/deletion, and provider data
 processing policies.
 

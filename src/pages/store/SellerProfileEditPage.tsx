@@ -161,7 +161,7 @@ export default function SellerProfileEditPage() {
       </button>
       {toast && <p className="text-xs text-center mt-2 font-bold" style={{ color: themeConfig.colors.success }}>{toast}</p>}
       <p className="text-[10px] text-center mt-3" style={{ color: themeConfig.colors.textMuted }}>
-        الشراء يبقى على موقعك الخارجي — Hallaqi طبقة اكتشاف فقط
+        الشراء يبقى على موقعك الخارجي — Sallahi طبقة اكتشاف فقط
       </p>
     </div>
   );

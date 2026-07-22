@@ -2,16 +2,16 @@
 
 import { isOAuthCallbackUrl } from '@/lib/authRedirect';
 
-declare const __HALLAQI_BUILD_ID__: string;
+declare const __SALLAHI_BUILD_ID__: string;
 
-const BUILD_KEY = 'hallaqi-app-build-v1';
+const BUILD_KEY = 'sallahi-app-build-v1';
 
 function currentBuildId(): string {
-  if (typeof __HALLAQI_BUILD_ID__ === 'string' && __HALLAQI_BUILD_ID__) {
-    return __HALLAQI_BUILD_ID__;
+  if (typeof __SALLAHI_BUILD_ID__ === 'string' && __SALLAHI_BUILD_ID__) {
+    return __SALLAHI_BUILD_ID__;
   }
   if (typeof document !== 'undefined') {
-    const meta = document.querySelector('meta[name="hallaqi-build"]');
+    const meta = document.querySelector('meta[name="sallahi-build"]');
     const fromMeta = meta?.getAttribute('content')?.trim();
     if (fromMeta) return fromMeta;
   }
@@ -73,7 +73,7 @@ export async function ensureFreshAppShell(): Promise<boolean> {
 
   if (previous || clearedSomething) {
     const url = new URL(window.location.href);
-    url.searchParams.set('hallaqi_refresh', buildId.slice(0, 24));
+    url.searchParams.set('sallahi_refresh', buildId.slice(0, 24));
     window.location.replace(`${url.pathname}${url.search}${url.hash}`);
     return true;
   }

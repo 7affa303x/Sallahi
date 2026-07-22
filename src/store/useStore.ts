@@ -1,5 +1,5 @@
 /**
- * Hallaqi - Zustand Store
+ * Sallahi - Zustand Store
  * Production state management with persistence
  */
 import { create } from 'zustand';
@@ -54,7 +54,7 @@ interface AppStore {
 
 const initialState = {
   isAuthenticated: false,
-  theme: 'hallaqi' as ThemeName,
+  theme: 'sallahi' as ThemeName,
   animationStyle: 'modern' as AnimationStyle,
   language: 'ar' as const,
   unreadCount: 0,
@@ -88,7 +88,7 @@ export const useStore = create<AppStore>()(
       reset: () => set(initialState),
     }),
     {
-      name: 'hallaqi-store',
+      name: 'sallahi-store',
       partialize: (state) => ({
         theme: state.theme,
         animationStyle: state.animationStyle,

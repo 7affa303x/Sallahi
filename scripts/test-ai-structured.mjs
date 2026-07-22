@@ -19,7 +19,7 @@ async function main() {
     schema,
     schemaName: 'advice',
     schemaDescription: '{"answer":"string","suggestedServices":["string"],"cautions":["string"]}',
-    instructions: 'You are Hallaqi. Arabic advice. JSON only.',
+    instructions: 'You are Sallahi. Arabic advice. JSON only.',
     prompt: JSON.stringify({ question: 'ما الخدمة المناسبة لشعر جاف ومجعد؟' }),
     plainTextFallback: text => ({ answer: text, suggestedServices: [], cautions: [] }),
   });

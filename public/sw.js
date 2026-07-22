@@ -1,5 +1,5 @@
 /**
- * Hallaqi push-only service worker.
+ * Sallahi push-only service worker.
  * No precache — avoids stale OAuth shells while keeping Web Push alive.
  */
 self.addEventListener('install', (event) => {

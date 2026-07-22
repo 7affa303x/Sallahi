@@ -191,8 +191,8 @@ export const themes: Record<ThemeName, ThemeConfig> = {
     borderRadius: '0.375rem',
     fontFamily: 'monospace',
   },
-  hallaqi: {
-    name: 'hallaqi',
+  sallahi: {
+    name: 'sallahi',
     label: 'حلاقي',
     colors: {
       primary: '#0F766E',

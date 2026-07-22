@@ -120,7 +120,7 @@ export default function StoreDetailPage() {
             </motion.button>
           )}
           <p className="text-[10px] text-center mt-2" style={{ color: themeConfig.colors.textMuted }}>
-            الشراء يتم على موقع المتجر — Hallaqi طبقة اكتشاف فقط
+            الشراء يتم على موقع المتجر — Sallahi طبقة اكتشاف فقط
           </p>
         </div>
       </div>

@@ -1,6 +1,6 @@
 /** Canonical public site URL — prefer custom domain for SEO. */
 
-const DEFAULT_SITE_URL = 'https://hallaqi.app';
+const DEFAULT_SITE_URL = 'https://sallahi.app';
 
 export function getSiteUrl(): string {
   const fromEnv = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() || '';
@@ -21,7 +21,7 @@ export function absoluteUrl(path = '/'): string {
 
 export const SITE_BRAND = {
   nameAr: 'حلاقي',
-  nameEn: 'Hallaqi',
-  supportEmail: 'support@hallaqi.app',
-  defaultDomain: 'hallaqi.app',
+  nameEn: 'Sallahi',
+  supportEmail: 'support@sallahi.app',
+  defaultDomain: 'sallahi.app',
 } as const;

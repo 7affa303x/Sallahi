@@ -3,8 +3,8 @@
  * Server should eventually mirror these; this stops spam at the UI layer.
  */
 
-const POST_KEY = 'hallaqi-forum-post-day';
-const COMMENT_KEY = 'hallaqi-forum-comment-day';
+const POST_KEY = 'sallahi-forum-post-day';
+const COMMENT_KEY = 'sallahi-forum-comment-day';
 
 function dayStamp(): string {
   return new Date().toISOString().slice(0, 10);

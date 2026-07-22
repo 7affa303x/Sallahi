@@ -27,7 +27,7 @@ export const isSupabaseConfigured = (): boolean => {
 export const isDeveloperMode = (() => {
   if (!import.meta.env.DEV) return false;
   try {
-    return typeof window !== 'undefined' && window.localStorage?.getItem('hallaqi_dev_mode') === 'true';
+    return typeof window !== 'undefined' && window.localStorage?.getItem('sallahi_dev_mode') === 'true';
   } catch {
     return false;
   }
@@ -36,8 +36,8 @@ export const isDeveloperMode = (() => {
 export function toggleDeveloperMode() {
   if (!import.meta.env.DEV) return;
   try {
-    const current = localStorage.getItem('hallaqi_dev_mode') === 'true';
-    localStorage.setItem('hallaqi_dev_mode', (!current).toString());
+    const current = localStorage.getItem('sallahi_dev_mode') === 'true';
+    localStorage.setItem('sallahi_dev_mode', (!current).toString());
     window.location.reload();
   } catch {
     // ignore

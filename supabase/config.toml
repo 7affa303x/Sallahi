@@ -2,7 +2,7 @@
 # https://supabase.com/docs/guides/local-development/cli/config
 # A string used to distinguish different Supabase projects on the same host. Defaults to the
 # working directory name when running `supabase init`.
-project_id = "hallaqi"
+project_id = "sallahi"
 
 [api]
 enabled = true
@@ -157,7 +157,7 @@ enabled = true
 # The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
 # in emails.
 # Must match VITE_SITE_URL / production OAuth redirects (apex, not www).
-site_url = "https://hallaqi.app"
+site_url = "https://sallahi.app"
 # The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
 # external_url = ""
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
@@ -170,10 +170,10 @@ additional_redirect_urls = [
   "http://localhost:3000/**",
   "http://localhost:5173",
   "http://localhost:5173/**",
-  "https://hallaqi.app",
-  "https://hallaqi.app/**",
-  "https://www.hallaqi.app",
-  "https://www.hallaqi.app/**",
+  "https://sallahi.app",
+  "https://sallahi.app/**",
+  "https://www.sallahi.app",
+  "https://www.sallahi.app/**",
 ]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600

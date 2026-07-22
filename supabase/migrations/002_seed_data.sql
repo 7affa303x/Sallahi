@@ -1,4 +1,4 @@
--- Hallaqi Seed Data
+-- Sallahi Seed Data
 -- Run this after 001_initial_schema.sql
 
 -- ============================================

@@ -10,9 +10,9 @@
     || /access_token=/.test(h) || /type=recovery/.test(h);
   if (!oauth) return;
 
-  window.__HALLAQI_OAUTH_RETURN = true;
-  window.__HALLAQI_AUTH_SHELL_PENDING = false;
-  window.__HALLAQI_SKIP_SW_REGISTER = true;
+  window.__SALLAHI_OAUTH_RETURN = true;
+  window.__SALLAHI_AUTH_SHELL_PENDING = false;
+  window.__SALLAHI_SKIP_SW_REGISTER = true;
 
   try {
     if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {

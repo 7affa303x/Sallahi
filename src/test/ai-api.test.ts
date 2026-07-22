@@ -137,7 +137,7 @@ describe('AI API contracts', () => {
       Response.json({ id: 'user-1', email: 'user@example.com' })
     ));
 
-    const response = await advicePost(new Request('https://hallaqi.app/api/ai/advice', {
+    const response = await advicePost(new Request('https://sallahi.app/api/ai/advice', {
       method: 'POST',
       headers: { authorization: 'Bearer valid-token', 'content-type': 'application/json' },
       body: JSON.stringify({ question: 'ما الخدمة المناسبة لشعر مجعد؟' }),
@@ -150,7 +150,7 @@ describe('AI API contracts', () => {
   });
 
   it('rejects unauthenticated listing-assist calls', async () => {
-    const response = await listingAssistPost(new Request('https://hallaqi.app/api/ai/listing-assist', {
+    const response = await listingAssistPost(new Request('https://sallahi.app/api/ai/listing-assist', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ tool: 'title', prompt: 'زيت لحية' }),

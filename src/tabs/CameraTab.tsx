@@ -40,7 +40,7 @@ export default function CameraTab({ isActive = true, initialMode = 'scanner', co
 
   const selectedBarber = ownBarber || barbers.find(b => b.id === selectedBarberId);
   const canonicalBarberUrl = selectedBarber
-    ? `https://www.hallaqi.app/barber/${selectedBarber.id}`
+    ? `https://www.sallahi.app/barber/${selectedBarber.id}`
     : '';
 
   useEffect(() => {
@@ -190,13 +190,13 @@ export default function CameraTab({ isActive = true, initialMode = 'scanner', co
   };
 
   const downloadQr = () => {
-    const svg = document.getElementById('hallaqi-profile-qr');
+    const svg = document.getElementById('sallahi-profile-qr');
     if (!svg || !selectedBarber) return;
     const blob = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `hallaqi-${selectedBarber.id}.svg`;
+    link.download = `sallahi-${selectedBarber.id}.svg`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -213,7 +213,7 @@ export default function CameraTab({ isActive = true, initialMode = 'scanner', co
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `hallaqi-photo-${Date.now()}.jpg`;
+      link.download = `sallahi-photo-${Date.now()}.jpg`;
       link.click();
       URL.revokeObjectURL(url);
     }, 'image/jpeg', 0.9);
@@ -270,13 +270,13 @@ export default function CameraTab({ isActive = true, initialMode = 'scanner', co
             style={{ backgroundColor: themeConfig.colors.background }}
           >
             <div className="flex items-center gap-2 mb-3">
-              <img src="/logo-symbol.png" alt="Hallaqi" className="w-7 h-7" />
-              <span className="text-base font-bold" style={{ color: themeConfig.colors.primary }}>HALLAQI</span>
+              <img src="/logo-symbol.png" alt="Sallahi" className="w-7 h-7" />
+              <span className="text-base font-bold" style={{ color: themeConfig.colors.primary }}>SALLAHI</span>
             </div>
 
             <div className="relative p-3 rounded-2xl bg-white shadow-xl">
               <QRCodeSVG
-                id="hallaqi-profile-qr"
+                id="sallahi-profile-qr"
                 value={qrData}
                 size={compact ? 168 : 200}
                 bgColor="#FFFFFF"
@@ -381,7 +381,7 @@ export default function CameraTab({ isActive = true, initialMode = 'scanner', co
 
         {!cameraActive && (mode === 'scanner' || mode === 'camera') && (
           <div className="absolute inset-0 flex flex-col items-center justify-center px-4" style={{ backgroundColor: themeConfig.colors.background }}>
-            <img src="/logo-icon.png" alt="Hallaqi" className="w-14 h-14 mb-2 rounded-2xl" />
+            <img src="/logo-icon.png" alt="Sallahi" className="w-14 h-14 mb-2 rounded-2xl" />
             <p className="text-sm font-bold" style={{ color: themeConfig.colors.text }}>
               {mode === 'scanner' ? 'ماسح QR' : 'الكاميرا'}
             </p>

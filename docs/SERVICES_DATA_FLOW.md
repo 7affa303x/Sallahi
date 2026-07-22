@@ -1,6 +1,6 @@
 # Services Data Flow
 
-Hallaqi uses a normalized PostgreSQL model. The former `barbers.services` JSONB
+Sallahi uses a normalized PostgreSQL model. The former `barbers.services` JSONB
 design and `/api/barbers` endpoint are obsolete.
 
 ## Schema

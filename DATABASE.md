@@ -1,4 +1,4 @@
-# Hallaqi Database
+# Sallahi Database
 
 **Source of Truth:** Official production project `cdwzbtjwqybnahhbhldy`
 **Last Updated:** 2026-07-16

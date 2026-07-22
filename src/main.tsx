@@ -6,9 +6,9 @@ import { isOAuthCallbackUrl } from '@/lib/authRedirect'
 
 declare global {
   interface Window {
-    __HALLAQI_AUTH_SHELL_PENDING?: boolean
-    __HALLAQI_OAUTH_RETURN?: boolean
-    __HALLAQI_SKIP_SW_REGISTER?: boolean
+    __SALLAHI_AUTH_SHELL_PENDING?: boolean
+    __SALLAHI_OAUTH_RETURN?: boolean
+    __SALLAHI_SKIP_SW_REGISTER?: boolean
   }
 }
 
@@ -29,12 +29,12 @@ function showBootError(message: string) {
 async function boot() {
   try {
     if (isOAuthCallbackUrl()) {
-      window.__HALLAQI_AUTH_SHELL_PENDING = false
-      window.__HALLAQI_OAUTH_RETURN = true
-      window.__HALLAQI_SKIP_SW_REGISTER = true
-    } else if (window.__HALLAQI_AUTH_SHELL_PENDING) {
+      window.__SALLAHI_AUTH_SHELL_PENDING = false
+      window.__SALLAHI_OAUTH_RETURN = true
+      window.__SALLAHI_SKIP_SW_REGISTER = true
+    } else if (window.__SALLAHI_AUTH_SHELL_PENDING) {
       await new Promise<void>(resolve => window.setTimeout(resolve, 1500))
-      window.__HALLAQI_AUTH_SHELL_PENDING = false
+      window.__SALLAHI_AUTH_SHELL_PENDING = false
     }
 
     const reloading = await ensureFreshAppShell()
@@ -42,8 +42,8 @@ async function boot() {
 
     try {
       const url = new URL(window.location.href)
-      if (url.searchParams.has('hallaqi_refresh')) {
-        url.searchParams.delete('hallaqi_refresh')
+      if (url.searchParams.has('sallahi_refresh')) {
+        url.searchParams.delete('sallahi_refresh')
         window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
       }
     } catch { /* ignore */ }
@@ -56,7 +56,7 @@ async function boot() {
       </StrictMode>,
     )
   } catch (err) {
-    console.error('[hallaqi] boot failed', err)
+    console.error('[sallahi] boot failed', err)
     showBootError(
       isOAuthCallbackUrl()
         ? 'تعذر إكمال تسجيل الدخول. اضغط إعادة المحاولة أو سجّل بالبريد.'

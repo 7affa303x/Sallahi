@@ -16,7 +16,7 @@ export interface GrowthStoredState {
   marketplaceProductViews: string[];
 }
 
-const PREFIX = 'hallaqi-growth-v1';
+const PREFIX = 'sallahi-growth-v1';
 
 function storageKey(userId?: string | null): string {
   return userId ? `${PREFIX}:${userId}` : `${PREFIX}:anon`;

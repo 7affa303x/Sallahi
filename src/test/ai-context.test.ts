@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { toHallaqiSystemPrompt, type HallaqiAiContext } from '../../api/_lib/ai-context';
-import { HALLAQI_IDENTITY } from '../../api/_lib/ai-identity';
+import { toSallahiSystemPrompt, type SallahiAiContext } from '../../api/_lib/ai-context';
+import { SALLAHI_IDENTITY } from '../../api/_lib/ai-identity';
 
-const baseContext: HallaqiAiContext = {
-  identity: HALLAQI_IDENTITY,
+const baseContext: SallahiAiContext = {
+  identity: SALLAHI_IDENTITY,
   catalog: [],
   user: { id: 'u1', displayName: 'أحمد', city: 'الجزائر العاصمة', role: 'client' },
   discoveryWilaya: 'الجزائر العاصمة',
 };
 
-describe('toHallaqiSystemPrompt', () => {
-  it('includes Hallaqi identity and user city', () => {
-    const prompt = toHallaqiSystemPrompt(baseContext, 'advice');
-    expect(prompt).toContain('Hallaqi');
+describe('toSallahiSystemPrompt', () => {
+  it('includes Sallahi identity and user city', () => {
+    const prompt = toSallahiSystemPrompt(baseContext, 'advice');
+    expect(prompt).toContain('Sallahi');
     expect(prompt).toContain('حلاقي');
     expect(prompt).toContain('الجزائر العاصمة');
-    expect(prompt).toContain('support@hallaqi.app');
+    expect(prompt).toContain('support@sallahi.app');
     expect(prompt).toContain('الإلغاء مجاني قبل ساعتين');
     expect(prompt).toContain('لا ترفضه');
     expect(prompt).toContain('تشبيه/نكتة حلاقة');
@@ -23,7 +23,7 @@ describe('toHallaqiSystemPrompt', () => {
   });
 
   it('embeds catalog barbers when present', () => {
-    const prompt = toHallaqiSystemPrompt({
+    const prompt = toSallahiSystemPrompt({
       ...baseContext,
       catalog: [{
         id: 'b1',
@@ -42,7 +42,7 @@ describe('toHallaqiSystemPrompt', () => {
   });
 
   it('includes client recommendation hints', () => {
-    const prompt = toHallaqiSystemPrompt({
+    const prompt = toSallahiSystemPrompt({
       ...baseContext,
       clientHints: {
         topBarbers: [{
@@ -60,7 +60,7 @@ describe('toHallaqiSystemPrompt', () => {
   });
 
   it('switches tone for barber-assist mode', () => {
-    const prompt = toHallaqiSystemPrompt(baseContext, 'barber-assist');
+    const prompt = toSallahiSystemPrompt(baseContext, 'barber-assist');
     expect(prompt).toContain('حلاقاً/صالوناً');
   });
 });

@@ -8,8 +8,8 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.hallaqi.app" }],
-      "destination": "https://hallaqi.app/:path*",
+      "has": [{ "type": "host", "value": "www.sallahi.app" }],
+      "destination": "https://sallahi.app/:path*",
       "permanent": true
     }
   ],

@@ -142,7 +142,7 @@ function ScreenRouter() {
     case 'admin-dashboard':
       return appUser?.user_role === 'admin'
         ? <Suspense fallback={<LoadingFallback />}><AdminDashboard /></Suspense>
-        : <Suspense fallback={<LoadingFallback />}><ComingSoonPage title="غير مصرح" description="هذه الصفحة مخصصة لإدارة Hallaqi." /></Suspense>;
+        : <Suspense fallback={<LoadingFallback />}><ComingSoonPage title="غير مصرح" description="هذه الصفحة مخصصة لإدارة Sallahi." /></Suspense>;
     case 'ai-advisor':
       return <Suspense fallback={<LoadingFallback />}><AIAdvisorPage /></Suspense>;
     case 'ai-hub-tool':

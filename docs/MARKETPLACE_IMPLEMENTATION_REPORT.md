@@ -1,4 +1,4 @@
-# Hallaqi Monetization & Platform Expansion — Implementation Report
+# Sallahi Monetization & Platform Expansion — Implementation Report
 
 Updated: 2026-07-18 (gap-closure + status table pass)
 

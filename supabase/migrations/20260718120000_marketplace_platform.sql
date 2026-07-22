@@ -1,4 +1,4 @@
--- Hallaqi Marketplace & Multi-Role Platform Expansion
+-- Sallahi Marketplace & Multi-Role Platform Expansion
 -- Adds Store / Company / Doctor roles, marketplace catalog, monetization placements,
 -- analytics events, and AI listing assist support. No commissions / no in-app checkout.
 

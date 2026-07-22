@@ -1,5 +1,5 @@
 docs/LAUNCH_MVP_CHECKLIST.md
-# قائمة إطلاق MVP — Hallaqi (جزائر · نقدي)
+# قائمة إطلاق MVP — Sallahi (جزائر · نقدي)
 
 عدد البنود: **40** (ما يكفي للإطلاق المحلي دون توسيع غير ضروري).
 
@@ -46,7 +46,7 @@ docs/LAUNCH_MVP_CHECKLIST.md
 | 27 | منع وميض login | ✅ سابق |
 | 28 | auth-shell CSP | ✅ سابق |
 | 29 | تنظيف بروفايلات تجريبية في DB | جزئي (هشام) |
-| 30 | تأكيد Site URL = hallaqi.app في Supabase | يدوي |
+| 30 | تأكيد Site URL = sallahi.app في Supabase | يدوي |
 
 ## د) بعد الإطلاق المحلي (الموجة التالية)
 

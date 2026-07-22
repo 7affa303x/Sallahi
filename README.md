@@ -1,8 +1,8 @@
-# Hallaqi - حلاقي
+# Sallahi - حلاقي
 
-**Hallaqi** is an Algerian barber discovery, booking, community, and marketplace platform built with React, TypeScript, Tailwind CSS, and Supabase.
+**Sallahi** is an Algerian barber discovery, booking, community, and marketplace platform built with React, TypeScript, Tailwind CSS, and Supabase.
 
-**Production:** https://hallaqi.app
+**Production:** https://sallahi.app
 
 ## Features
 
@@ -48,7 +48,7 @@ See [docs/LAUNCH_NOTES.md](docs/LAUNCH_NOTES.md) for the full launch checklist.
 
 ```bash
 git clone <repo-url>
-cd hallaqi
+cd sallahi
 npm install
 ```
 

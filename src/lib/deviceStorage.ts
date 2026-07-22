@@ -3,8 +3,8 @@
  * Server sync is deferred; data stays on-device until a sync table ships.
  */
 
-const MARKETPLACE_SAVES_KEY = 'hallaqi-marketplace-saves';
-const FORUM_BOOKMARKS_KEY = 'hallaqi-forum-bookmarks';
+const MARKETPLACE_SAVES_KEY = 'sallahi-marketplace-saves';
+const FORUM_BOOKMARKS_KEY = 'sallahi-forum-bookmarks';
 
 function readIds(key: string): string[] {
   try {

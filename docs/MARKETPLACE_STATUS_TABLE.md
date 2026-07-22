@@ -1,9 +1,9 @@
-# تقرير منصة السوق Hallaqi — الجدول المحدّث
+# تقرير منصة السوق Sallahi — الجدول المحدّث
 
 **التاريخ:** 2026-07-18  
 **الفرع:** `cursor/marketplace-platform-93d3`  
-**النشر:** https://hallaqi-git-cursor-marketplace-platform-93d3-souf303x.vercel.app  
-**PR:** https://github.com/7affa303x/hallaqi/pull/13
+**النشر:** https://sallahi-git-cursor-marketplace-platform-93d3-souf303x.vercel.app  
+**PR:** https://github.com/7affa303x/sallahi/pull/13
 
 ## مفتاح الحالة
 

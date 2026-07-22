@@ -55,14 +55,14 @@ export default function AppointmentsTab() {
   const [reviewError, setReviewError] = useState('');
   const [isReviewing, setIsReviewing] = useState(false);
   const [forceClientAppointments, setForceClientAppointments] = useState(() => {
-    try { return sessionStorage.getItem('hallaqi-force-client-appointments') === '1'; } catch { return false; }
+    try { return sessionStorage.getItem('sallahi-force-client-appointments') === '1'; } catch { return false; }
   });
 
   const isProfessional = appUser?.user_role === 'barber' || appUser?.user_role === 'specialist';
 
   useEffect(() => {
     if (!forceClientAppointments) return;
-    try { sessionStorage.removeItem('hallaqi-force-client-appointments'); } catch { /* ignore */ }
+    try { sessionStorage.removeItem('sallahi-force-client-appointments'); } catch { /* ignore */ }
   }, [forceClientAppointments]);
 
   if (authLoading) {

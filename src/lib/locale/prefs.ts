@@ -1,7 +1,7 @@
 import type { SupportedLanguage } from '@/lib/i18n';
 import type { CurrencyCode } from '@/lib/locale/currencies';
 
-const STORAGE_KEY = 'hallaqi-locale-prefs-v1';
+const STORAGE_KEY = 'sallahi-locale-prefs-v1';
 
 export interface LocalePrefs {
   language?: SupportedLanguage;

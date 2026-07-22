@@ -1,5 +1,5 @@
 /**
- * Hallaqi - Error Boundary
+ * Sallahi - Error Boundary
  * Production-grade error handling with user-friendly fallbacks
  */
 import { Component, type ReactNode, type ErrorInfo } from 'react';
