@@ -3,6 +3,7 @@ import { Search, X } from 'lucide-react';
 import { useApp } from '@/contexts/useApp';
 import { useAuth } from '@/hooks/useAuth';
 import type { ScreenName, TabName } from '@/types';
+import { isHubCommandVisible, isNavTabVisible } from '@/lib/featureFlags';
 
 export type HubSearchTarget =
   | { kind: 'tab'; tab: TabName }
@@ -24,7 +25,7 @@ const COMMANDS: HubCommand[] = [
   { id: 'appointments', title: 'المواعيد', keywords: 'مواعيد حجوزات استوديو', hint: 'مواعيدي / استوديو', target: { kind: 'tab', tab: 'appointments' } },
   { id: 'forum', title: 'المنتدى', keywords: 'منتدى منشورات تعليقات', hint: 'تبويب المنتدى', target: { kind: 'tab', tab: 'forum' } },
   { id: 'market', title: 'السوق', keywords: 'سوق منتجات متجر', hint: 'تبويب السوق', target: { kind: 'tab', tab: 'marketplace' } },
-  { id: 'profile', title: 'البروفايل', keywords: 'بروفايل ملف شخصي إنجازات', hint: 'التقدم والإنجازات', target: { kind: 'tab', tab: 'profile' } },
+  { id: 'profile', title: 'البروفايل', keywords: 'بروفايل ملف شخصي إعدادات حساب', hint: 'الحساب والإعدادات', target: { kind: 'tab', tab: 'profile' } },
   { id: 'settings', title: 'الإعدادات', keywords: 'إعدادات ثيم لغة إشعارات', hint: 'واجهة الإعدادات', target: { kind: 'profile-settings' } },
   { id: 'missions', title: 'المهمات', keywords: 'مهمات يومي أسبوعي شهري', hint: 'مهمات النمو', target: { kind: 'screen', screen: 'missions' } },
   { id: 'referrals', title: 'الدعوات', keywords: 'دعوة كود مشاركة', hint: 'كود الدعوة', target: { kind: 'screen', screen: 'referrals' } },
@@ -63,9 +64,14 @@ export default function HubSearchSheet({ open, onClose }: Props) {
   }, [open]);
 
   const results = useMemo(() => {
+    const visible = COMMANDS.filter((c) => {
+      if (!isHubCommandVisible(c.id)) return false;
+      if (c.target.kind === 'tab' && !isNavTabVisible(c.target.tab)) return false;
+      return true;
+    });
     const q = query.trim().toLowerCase();
-    if (!q) return COMMANDS;
-    return COMMANDS.filter((c) => {
+    if (!q) return visible;
+    return visible.filter((c) => {
       const hay = `${c.title} ${c.keywords} ${c.hint}`.toLowerCase();
       return hay.includes(q) || q.split(/\s+/).every(part => hay.includes(part));
     });

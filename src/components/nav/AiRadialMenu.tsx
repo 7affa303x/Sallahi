@@ -3,6 +3,8 @@ import {
   Sparkles, QrCode, Camera, Images, X, Target, Gift, Trophy, Star, Search,
 } from 'lucide-react';
 import { useApp } from '@/contexts/useApp';
+import { isRadialActionVisible } from '@/lib/featureFlags';
+import { useMemo } from 'react';
 
 export type RadialAction =
   | 'ai'
@@ -41,8 +43,12 @@ const actions: {
 
 export default function AiRadialMenu({ open, onClose, onSelect }: Props) {
   const { themeConfig } = useApp();
+  const visibleActions = useMemo(
+    () => actions.filter((a) => isRadialActionVisible(a.id)),
+    [],
+  );
   const radius = 120;
-  const step = 360 / actions.length;
+  const step = visibleActions.length > 0 ? 360 / visibleActions.length : 360;
 
   return (
     <AnimatePresence>
@@ -56,7 +62,7 @@ export default function AiRadialMenu({ open, onClose, onSelect }: Props) {
         >
           <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px]" />
           <div className="relative w-[22rem] h-[22rem]" onClick={e => e.stopPropagation()}>
-            {actions.map((action, index) => {
+            {visibleActions.map((action, index) => {
               const angle = -90 + index * step;
               const rad = (angle * Math.PI) / 180;
               const x = Math.cos(rad) * radius;

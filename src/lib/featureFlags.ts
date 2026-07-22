@@ -1,3 +1,5 @@
+import type { ScreenName, TabName } from '@/types';
+
 /** Feature flags for soft-launch scope (Algeria cash booking MVP). */
 export const FEATURE_FLAGS = {
   loyaltyEnabled: false,
@@ -122,7 +124,153 @@ export const FEATURE_FLAGS = {
    * Booking services remain in the barber profile; marketplace stays product-focused.
    */
   barberExtrasInMarketplace: false,
+
+  // ─── Focused Core MVP module visibility (hide-not-delete) ───
+  // Flip a single flag to re-expose a module in nav / menus / shortcuts.
+  /**
+   * Community / forum tab + related shortcuts and hub commands.
+   */
+  forumModuleEnabled: false,
+  /**
+   * Marketplace tab, store shortcuts, seller surfaces entry points.
+   */
+  marketplaceModuleEnabled: false,
+  /**
+   * AI Hub tab, advisor screen, and assistant shortcuts.
+   */
+  aiHubModuleEnabled: false,
+  /**
+   * Camera / QR / gallery tools (ai-hub-tool screens).
+   */
+  aiToolsModuleEnabled: false,
+  /**
+   * Growth: ProgressCard, missions, referrals, achievements, rewards, XP UI.
+   * Independent of gamificationSurfacesEnabled (legacy strip).
+   */
+  growthModuleEnabled: false,
+  /**
+   * In-app notifications center (bell / hub command). Booking reminders stay.
+   */
+  notificationsCenterEnabled: false,
 } as const;
+
+/** Primary bottom-nav tabs for Focused Core MVP (order matters). */
+export const CORE_NAV_TABS = ['booking', 'appointments', 'profile'] as const;
+
+/** Whether a bottom-nav tab should render for the current launch scope. */
+export function isNavTabVisible(tab: TabName): boolean {
+  switch (tab) {
+    case 'booking':
+    case 'appointments':
+    case 'profile':
+      return true;
+    case 'forum':
+      return FEATURE_FLAGS.forumModuleEnabled;
+    case 'marketplace':
+      return FEATURE_FLAGS.marketplaceModuleEnabled;
+    case 'ai-hub':
+      return FEATURE_FLAGS.aiHubModuleEnabled;
+    case 'camera':
+      return FEATURE_FLAGS.aiToolsModuleEnabled;
+    default:
+      return false;
+  }
+}
+
+/** Tabs shown in BottomNav (enabled modules only). */
+export function getVisibleNavTabs(): TabName[] {
+  const candidates: TabName[] = [
+    'booking',
+    'appointments',
+    'forum',
+    'ai-hub',
+    'marketplace',
+    'profile',
+  ];
+  return candidates.filter(isNavTabVisible);
+}
+
+/**
+ * Whether a stack screen belongs to a paused module.
+ * Used to soft-block deep links without deleting routes.
+ */
+export function isScreenModuleEnabled(screen: ScreenName): boolean {
+  switch (screen) {
+    case 'post-detail':
+    case 'create-post':
+      return FEATURE_FLAGS.forumModuleEnabled;
+    case 'store-detail':
+    case 'company-detail':
+    case 'doctor-detail':
+    case 'product-detail':
+    case 'seller-dashboard':
+    case 'seller-products':
+    case 'seller-placements':
+    case 'seller-profile-edit':
+    case 'marketplace-analytics':
+    case 'ai-listing-tools':
+      return FEATURE_FLAGS.marketplaceModuleEnabled;
+    case 'ai-advisor':
+      return FEATURE_FLAGS.aiHubModuleEnabled;
+    case 'ai-hub-tool':
+      return FEATURE_FLAGS.aiToolsModuleEnabled || FEATURE_FLAGS.aiHubModuleEnabled;
+    case 'missions':
+    case 'referrals':
+    case 'achievements':
+    case 'rewards':
+      return FEATURE_FLAGS.growthModuleEnabled;
+    case 'notifications':
+      return FEATURE_FLAGS.notificationsCenterEnabled;
+    default:
+      return true;
+  }
+}
+
+/** Hub search command ids filtered by module flags. */
+export function isHubCommandVisible(commandId: string): boolean {
+  switch (commandId) {
+    case 'forum':
+      return FEATURE_FLAGS.forumModuleEnabled;
+    case 'market':
+      return FEATURE_FLAGS.marketplaceModuleEnabled;
+    case 'ai':
+      return FEATURE_FLAGS.aiHubModuleEnabled;
+    case 'camera':
+    case 'qr':
+    case 'gallery':
+      return FEATURE_FLAGS.aiToolsModuleEnabled;
+    case 'missions':
+    case 'referrals':
+    case 'achievements':
+    case 'rewards':
+      return FEATURE_FLAGS.growthModuleEnabled;
+    case 'notifications':
+      return FEATURE_FLAGS.notificationsCenterEnabled;
+    default:
+      return true;
+  }
+}
+
+/** Radial hub actions filtered by module flags. */
+export function isRadialActionVisible(actionId: string): boolean {
+  switch (actionId) {
+    case 'ai':
+      return FEATURE_FLAGS.aiHubModuleEnabled;
+    case 'camera':
+    case 'qr':
+    case 'gallery':
+      return FEATURE_FLAGS.aiToolsModuleEnabled;
+    case 'missions':
+    case 'referrals':
+    case 'achievements':
+    case 'rewards':
+      return FEATURE_FLAGS.growthModuleEnabled;
+    case 'search':
+      return true;
+    default:
+      return true;
+  }
+}
 
 /** User-facing label for deferred launch features. */
 export const COMING_SOON_LABEL = 'قريباً';
@@ -190,6 +338,7 @@ export function isSettingsItemVisible(
 
   if (!FEATURE_FLAGS.emailNotificationsEnabled && itemId === 'emailNotifications') return false;
   if (!FEATURE_FLAGS.emailNotificationsEnabled && itemId === 'forumReplies') return false;
+  if (!FEATURE_FLAGS.forumModuleEnabled && itemId === 'forumReplies') return false;
   if (!FEATURE_FLAGS.advancedPrivacyEnabled && [
     'profileVisible', 'showLocation', 'showBookings', 'allowMessages', 'blockList',
   ].includes(itemId)) return false;

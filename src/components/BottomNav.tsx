@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { useApp } from '@/contexts/useApp';
 import type { TabName } from '@/types';
@@ -10,19 +10,30 @@ import {
   Sparkles,
   ShoppingBag,
   Heart,
+  CalendarDays,
 } from 'lucide-react';
 import { translate, type TranslationKey } from '@/lib/i18n';
+import {
+  FEATURE_FLAGS,
+  getVisibleNavTabs,
+  isRadialActionVisible,
+} from '@/lib/featureFlags';
 import AiRadialMenu from '@/components/nav/AiRadialMenu';
 import HubSearchSheet from '@/components/nav/HubSearchSheet';
 import { useLongPress } from '@/hooks/useLongPress';
 
-const tabs: { key: TabName; labelKey: TranslationKey; icon: typeof Scissors; special?: boolean }[] = [
-  { key: 'booking', labelKey: 'booking', icon: Scissors },
-  { key: 'forum', labelKey: 'forum', icon: MessageSquare },
-  { key: 'ai-hub', labelKey: 'assistant', icon: Sparkles, special: true },
-  { key: 'marketplace', labelKey: 'marketplace', icon: ShoppingBag },
-  { key: 'profile', labelKey: 'profile', icon: User },
-];
+const TAB_META: Record<
+  TabName,
+  { labelKey: TranslationKey; icon: typeof Scissors; special?: boolean } | undefined
+> = {
+  booking: { labelKey: 'booking', icon: Scissors },
+  appointments: { labelKey: 'appointments', icon: CalendarDays },
+  forum: { labelKey: 'forum', icon: MessageSquare },
+  'ai-hub': { labelKey: 'assistant', icon: Sparkles, special: true },
+  marketplace: { labelKey: 'marketplace', icon: ShoppingBag },
+  profile: { labelKey: 'profile', icon: User },
+  camera: undefined,
+};
 
 export default function BottomNav() {
   const { activeTab, setActiveTab, themeConfig, unreadCount, navigate, settings, screen } = useApp();
@@ -30,21 +41,29 @@ export default function BottomNav() {
   const [radialOpen, setRadialOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
+  const tabs = useMemo(() => {
+    return getVisibleNavTabs()
+      .map((key) => {
+        const meta = TAB_META[key];
+        if (!meta) return null;
+        return { key, ...meta };
+      })
+      .filter((t): t is { key: TabName; labelKey: TranslationKey; icon: typeof Scissors; special?: boolean } => Boolean(t));
+  }, []);
+
+  const showAiHub = FEATURE_FLAGS.aiHubModuleEnabled;
   const openRadial = useCallback(() => setRadialOpen(true), []);
   const longPress = useLongPress(openRadial);
 
-  const handleTabClick = (tab: typeof tabs[0]) => {
-    // Always stay in the tabs shell — never navigate away (that hid the bottom nav)
+  const handleTabClick = (tab: (typeof tabs)[0]) => {
     setActiveTab(tab.key);
   };
 
   const handleSpecialTabClick = () => {
-    // Normal tap: show radial menu
     setRadialOpen(true);
   };
 
   const handleSpecialTabLongPress = () => {
-    // Long press: navigate to AI page
     setActiveTab('ai-hub');
   };
 
@@ -62,12 +81,11 @@ export default function BottomNav() {
           {tabs.map((tab) => {
             const isActive =
               activeTab === tab.key
-              || (tab.key === 'booking' && activeTab === 'appointments')
               || (tab.key === 'ai-hub' && screen === 'ai-advisor');
             const Icon = tab.icon;
             const label = translate(settings.language, tab.labelKey);
 
-            if (tab.special) {
+            if (tab.special && showAiHub) {
               return (
                 <button
                   key={tab.key}
@@ -149,7 +167,7 @@ export default function BottomNav() {
                     }}
                     strokeWidth={isActive ? 2.5 : 1.5}
                   />
-                  {tab.key === 'profile' && isAuthenticated && unreadCount > 0 && (
+                  {tab.key === 'profile' && isAuthenticated && FEATURE_FLAGS.notificationsCenterEnabled && unreadCount > 0 && (
                     <span
                       className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full text-[10px] font-bold text-white px-1"
                       style={{ backgroundColor: themeConfig.colors.error }}
@@ -157,7 +175,6 @@ export default function BottomNav() {
                       {unreadCount}
                     </span>
                   )}
-                  {/* No guest "!" badge — it looked like a real notification while Forum showed login. */}
                 </div>
 
                 <span
@@ -175,46 +192,51 @@ export default function BottomNav() {
         <div className="h-safe-area-inset-bottom" />
       </nav>
 
-      <AiRadialMenu
-        open={radialOpen}
-        onClose={() => setRadialOpen(false)}
-        onSelect={(action) => {
-          if (action === 'ai') {
-            setActiveTab('ai-hub');
-            return;
-          }
-          if (action === 'search') {
-            setSearchOpen(true);
-            return;
-          }
-          if (action === 'qr') {
-            navigate('ai-hub-tool', { tool: 'qr' });
-            return;
-          }
-          if (action === 'camera') {
-            navigate('ai-hub-tool', { tool: 'camera' });
-            return;
-          }
-          if (action === 'gallery') {
-            navigate('ai-hub-tool', { tool: 'gallery' });
-            return;
-          }
-          if (action === 'missions') {
-            navigate('missions');
-            return;
-          }
-          if (action === 'referrals') {
-            navigate('referrals');
-            return;
-          }
-          if (action === 'achievements') {
-            navigate('achievements');
-            return;
-          }
-          navigate('rewards');
-        }}
-      />
-      <HubSearchSheet open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {showAiHub && (
+        <>
+          <AiRadialMenu
+            open={radialOpen}
+            onClose={() => setRadialOpen(false)}
+            onSelect={(action) => {
+              if (!isRadialActionVisible(action)) return;
+              if (action === 'ai') {
+                setActiveTab('ai-hub');
+                return;
+              }
+              if (action === 'search') {
+                setSearchOpen(true);
+                return;
+              }
+              if (action === 'qr') {
+                navigate('ai-hub-tool', { tool: 'qr' });
+                return;
+              }
+              if (action === 'camera') {
+                navigate('ai-hub-tool', { tool: 'camera' });
+                return;
+              }
+              if (action === 'gallery') {
+                navigate('ai-hub-tool', { tool: 'gallery' });
+                return;
+              }
+              if (action === 'missions') {
+                navigate('missions');
+                return;
+              }
+              if (action === 'referrals') {
+                navigate('referrals');
+                return;
+              }
+              if (action === 'achievements') {
+                navigate('achievements');
+                return;
+              }
+              navigate('rewards');
+            }}
+          />
+          <HubSearchSheet open={searchOpen} onClose={() => setSearchOpen(false)} />
+        </>
+      )}
     </>
   );
 }
