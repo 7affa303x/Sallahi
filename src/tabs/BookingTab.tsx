@@ -383,13 +383,17 @@ export default function BookingTab() {
               <Crosshair size={14} />
               <span className="hidden sm:inline">{tx('useMyLocation')}</span>
             </button>
-            <button
-              onClick={() => setActiveTab('marketplace')}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all border"
-              style={{ backgroundColor: themeConfig.colors.primary + '12', borderColor: themeConfig.colors.primary + '40', color: themeConfig.colors.primary }}
-            >
-              <ShoppingBag size={14} />
-            </button>
+            {FEATURE_FLAGS.marketplaceModuleEnabled && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('marketplace')}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all border"
+                style={{ backgroundColor: themeConfig.colors.primary + '12', borderColor: themeConfig.colors.primary + '40', color: themeConfig.colors.primary }}
+                aria-label={tx('marketplace')}
+              >
+                <ShoppingBag size={14} />
+              </button>
+            )}
             <button
               onClick={() => setShowFilters(!showFilters)}
               className="relative flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all border"

@@ -251,18 +251,20 @@ export default function ProfileTab() {
             </p>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
-            <button
-              onClick={() => navigate('notifications')}
-              aria-label="الإشعارات"
-              className="relative w-9 h-9 rounded-xl flex items-center justify-center bg-white/10"
-            >
-              <Bell size={16} className="text-white" />
-              {unreadCount > 0 && (
-                <span className="absolute -top-1 -left-1 min-w-4 h-4 px-1 rounded-full bg-red-500 text-white text-[9px] flex items-center justify-center">
-                  {Math.min(unreadCount, 99)}
-                </span>
-              )}
-            </button>
+            {FEATURE_FLAGS.notificationsCenterEnabled && (
+              <button
+                onClick={() => navigate('notifications')}
+                aria-label="الإشعارات"
+                className="relative w-9 h-9 rounded-xl flex items-center justify-center bg-white/10"
+              >
+                <Bell size={16} className="text-white" />
+                {unreadCount > 0 && (
+                  <span className="absolute -top-1 -left-1 min-w-4 h-4 px-1 rounded-full bg-red-500 text-white text-[9px] flex items-center justify-center">
+                    {Math.min(unreadCount, 99)}
+                  </span>
+                )}
+              </button>
+            )}
             <button
               type="button"
               onClick={() => switchPane(pane === 'profile' ? 'settings' : 'profile')}
@@ -333,9 +335,9 @@ export default function ProfileTab() {
         )}
       </div>
 
-      {pane === 'profile' && (
+      {pane === 'profile' && FEATURE_FLAGS.growthModuleEnabled && (
       <>
-      {/* MVP Plus — Growth UI (live local engine) */}
+      {/* MVP Plus — Growth UI (preserved; gated by growthModuleEnabled) */}
       <div className="px-4 mt-4 space-y-3">
         <ProgressCard />
         <GrowthQuickActions />
@@ -396,7 +398,7 @@ export default function ProfileTab() {
         </div>
       )}
 
-      {pane === 'profile' && appUser && userRole !== 'client' && (
+      {pane === 'profile' && appUser && userRole !== 'client' && (FEATURE_FLAGS.marketplaceModuleEnabled || FEATURE_FLAGS.forumModuleEnabled) && (
         <div className="px-4 mt-3">
           <button
             type="button"
@@ -414,13 +416,13 @@ export default function ProfileTab() {
         </div>
       )}
 
-      {/* Client: appointments moved out of bottom nav — accessible here */}
+      {/* Client: appointments shortcut (+ marketplace / saves when modules enabled) */}
       {pane === 'profile' && (userRole === 'client' || !appUser) && (
         <div className="px-4 mt-4 grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => setActiveTab('appointments')}
-            className="flex items-center gap-2 p-3 rounded-2xl border text-right"
+            className={`flex items-center gap-2 p-3 rounded-2xl border text-right ${FEATURE_FLAGS.marketplaceModuleEnabled ? '' : 'col-span-2'}`}
             style={{ backgroundColor: themeConfig.colors.surface, borderColor: themeConfig.colors.border }}
           >
             <CalendarDays size={16} style={{ color: themeConfig.colors.primary }} />
@@ -429,35 +431,39 @@ export default function ProfileTab() {
               <span className="block text-[10px]" style={{ color: themeConfig.colors.textMuted }}>الحجوزات القادمة</span>
             </span>
           </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('marketplace')}
-            className="flex items-center gap-2 p-3 rounded-2xl border text-right"
-            style={{ backgroundColor: themeConfig.colors.surface, borderColor: themeConfig.colors.border }}
-          >
-            <ShoppingBag size={16} style={{ color: themeConfig.colors.accent }} />
-            <span>
-              <span className="block text-xs font-bold" style={{ color: themeConfig.colors.text }}>السوق</span>
-              <span className="block text-[10px]" style={{ color: themeConfig.colors.textMuted }}>اكتشف المنتجات</span>
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubPage('saves')}
-            className="col-span-2 flex items-center gap-2 p-3 rounded-2xl border text-right"
-            style={{ backgroundColor: themeConfig.colors.surface, borderColor: themeConfig.colors.border }}
-          >
-            <Bookmark size={16} style={{ color: themeConfig.colors.primary }} />
-            <span>
-              <span className="block text-xs font-bold" style={{ color: themeConfig.colors.text }}>محفوظاتي</span>
-              <span className="block text-[10px]" style={{ color: themeConfig.colors.textMuted }}>منتجات وإشارات على هذا الجهاز</span>
-            </span>
-          </button>
+          {FEATURE_FLAGS.marketplaceModuleEnabled && (
+            <button
+              type="button"
+              onClick={() => setActiveTab('marketplace')}
+              className="flex items-center gap-2 p-3 rounded-2xl border text-right"
+              style={{ backgroundColor: themeConfig.colors.surface, borderColor: themeConfig.colors.border }}
+            >
+              <ShoppingBag size={16} style={{ color: themeConfig.colors.accent }} />
+              <span>
+                <span className="block text-xs font-bold" style={{ color: themeConfig.colors.text }}>السوق</span>
+                <span className="block text-[10px]" style={{ color: themeConfig.colors.textMuted }}>اكتشف المنتجات</span>
+              </span>
+            </button>
+          )}
+          {(FEATURE_FLAGS.marketplaceModuleEnabled || FEATURE_FLAGS.forumModuleEnabled) && (
+            <button
+              type="button"
+              onClick={() => setSubPage('saves')}
+              className="col-span-2 flex items-center gap-2 p-3 rounded-2xl border text-right"
+              style={{ backgroundColor: themeConfig.colors.surface, borderColor: themeConfig.colors.border }}
+            >
+              <Bookmark size={16} style={{ color: themeConfig.colors.primary }} />
+              <span>
+                <span className="block text-xs font-bold" style={{ color: themeConfig.colors.text }}>محفوظاتي</span>
+                <span className="block text-[10px]" style={{ color: themeConfig.colors.textMuted }}>منتجات وإشارات على هذا الجهاز</span>
+              </span>
+            </button>
+          )}
         </div>
       )}
 
       {/* Store / Company / Doctor — separate dashboards (no barber studio mix) */}
-      {pane === 'profile' && (userRole === 'store' || userRole === 'company' || userRole === 'doctor') && (
+      {pane === 'profile' && FEATURE_FLAGS.marketplaceModuleEnabled && (userRole === 'store' || userRole === 'company' || userRole === 'doctor') && (
         <div className="px-4 mt-4 grid grid-cols-1 gap-2">
           <button
             type="button"
@@ -482,7 +488,7 @@ export default function ProfileTab() {
       )}
 
       {pane === 'profile' && (userRole === 'barber' || userRole === 'specialist') && (
-        <div className="px-4 mt-4 grid grid-cols-2 gap-2">
+        <div className={`px-4 mt-4 grid gap-2 ${FEATURE_FLAGS.aiHubModuleEnabled ? 'grid-cols-2' : 'grid-cols-1'}`}>
           <button
             type="button"
             onClick={() => setActiveTab('appointments')}
@@ -495,18 +501,20 @@ export default function ProfileTab() {
               <span className="block text-[10px]" style={{ color: themeConfig.colors.textMuted }}>يومي + إدخال سريع</span>
             </span>
           </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('ai-hub')}
-            className="flex items-center gap-2 p-3 rounded-2xl border text-right"
-            style={{ backgroundColor: themeConfig.colors.surface, borderColor: themeConfig.colors.border }}
-          >
-            <Sparkles size={16} style={{ color: themeConfig.colors.accent }} />
-            <span>
-              <span className="block text-xs font-bold" style={{ color: themeConfig.colors.text }}>مساعد AI</span>
-              <span className="block text-[10px]" style={{ color: themeConfig.colors.textMuted }}>نصائح وتوصيات</span>
-            </span>
-          </button>
+          {FEATURE_FLAGS.aiHubModuleEnabled && (
+            <button
+              type="button"
+              onClick={() => setActiveTab('ai-hub')}
+              className="flex items-center gap-2 p-3 rounded-2xl border text-right"
+              style={{ backgroundColor: themeConfig.colors.surface, borderColor: themeConfig.colors.border }}
+            >
+              <Sparkles size={16} style={{ color: themeConfig.colors.accent }} />
+              <span>
+                <span className="block text-xs font-bold" style={{ color: themeConfig.colors.text }}>مساعد AI</span>
+                <span className="block text-[10px]" style={{ color: themeConfig.colors.textMuted }}>نصائح وتوصيات</span>
+              </span>
+            </button>
+          )}
         </div>
       )}
 
