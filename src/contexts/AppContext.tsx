@@ -26,6 +26,7 @@ import { mapBookingRow, mapForumPost, mapNotificationRow } from '@/lib/mappers';
 import { requiresMfaChallenge } from '@/lib/mfa';
 import { sanitizeAuthRedirectIntent } from '@/lib/authRedirect';
 import { scrollToTop } from '@/lib/scroll';
+import { isNavTabVisible, FEATURE_FLAGS } from '@/lib/featureFlags';
 import type { Barber, Booking, Chat, ForumPost, AppNotification, TabName, ThemeName, AnimationStyle, AppSettings, ScreenName, ScreenParams, User } from '@/types';
 import type { Database } from '@/types/supabase';
 import type { Profile } from '@/types/supabase-aliases';
@@ -155,9 +156,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     } else if (queryScreen === 'notifications') {
       initialScreen = 'notifications';
     } else if (queryScreen === 'ai-advisor') {
-      // Open AI as a tab so bottom nav does not disappear
-      setActiveTabState('ai-hub');
-      initialScreen = 'home';
+      if (FEATURE_FLAGS.aiHubModuleEnabled) {
+        // Open AI as a tab so bottom nav does not disappear
+        setActiveTabState('ai-hub');
+        initialScreen = 'home';
+      } else {
+        initialScreen = 'ai-advisor';
+      }
     } else if (queryScreen && queryScreens.has(queryScreen as ScreenName)) {
       initialScreen = queryScreen as ScreenName;
       initialParams = Object.fromEntries(
@@ -173,7 +178,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const navigate = useCallback((nextScreen: ScreenName, params?: ScreenParams) => {
     // Always reset stack when returning home — fixes auth/register nav glitches
     if (nextScreen === 'home') {
-      const tab = (params?.redirectTab as TabName) || 'booking';
+      const requested = (params?.redirectTab as TabName) || 'booking';
+      const tab = isNavTabVisible(requested) ? requested : 'booking';
       setActiveTabState(prev => {
         setPrevTab(prev);
         return tab;
@@ -218,7 +224,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setActiveTab = useCallback((tab: TabName) => {
-    resetToTabs(tab);
+    // Focused Core: disabled module tabs stay in code but resolve to booking.
+    const next = isNavTabVisible(tab) ? tab : 'booking';
+    resetToTabs(next);
   }, [resetToTabs]);
 
   // Browser / device system back

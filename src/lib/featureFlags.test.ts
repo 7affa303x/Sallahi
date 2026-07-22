@@ -6,6 +6,11 @@ import {
   isWhatsAppSupportConfigured,
   isSettingsItemVisible,
   canAccessMfaSettings,
+  getVisibleNavTabs,
+  isNavTabVisible,
+  isScreenModuleEnabled,
+  isHubCommandVisible,
+  CORE_NAV_TABS,
 } from '@/lib/featureFlags';
 
 afterEach(() => {
@@ -23,6 +28,33 @@ describe('featureFlags', () => {
     expect(FEATURE_FLAGS.accountTypeSwitchEnabled).toBe(true);
     expect(FEATURE_FLAGS.barberExtrasInMarketplace).toBe(false);
     expect(isCashOnlyPayments()).toBe(true);
+  });
+
+  it('locks Focused Core MVP to booking / appointments / profile', () => {
+    expect(FEATURE_FLAGS.forumModuleEnabled).toBe(false);
+    expect(FEATURE_FLAGS.marketplaceModuleEnabled).toBe(false);
+    expect(FEATURE_FLAGS.aiHubModuleEnabled).toBe(false);
+    expect(FEATURE_FLAGS.aiToolsModuleEnabled).toBe(false);
+    expect(FEATURE_FLAGS.growthModuleEnabled).toBe(false);
+    expect(FEATURE_FLAGS.notificationsCenterEnabled).toBe(false);
+    expect(getVisibleNavTabs()).toEqual([...CORE_NAV_TABS]);
+    expect(isNavTabVisible('booking')).toBe(true);
+    expect(isNavTabVisible('appointments')).toBe(true);
+    expect(isNavTabVisible('profile')).toBe(true);
+    expect(isNavTabVisible('forum')).toBe(false);
+    expect(isNavTabVisible('marketplace')).toBe(false);
+    expect(isNavTabVisible('ai-hub')).toBe(false);
+  });
+
+  it('soft-blocks paused module screens without deleting routes', () => {
+    expect(isScreenModuleEnabled('booking-flow')).toBe(true);
+    expect(isScreenModuleEnabled('missions')).toBe(false);
+    expect(isScreenModuleEnabled('store-detail')).toBe(false);
+    expect(isScreenModuleEnabled('post-detail')).toBe(false);
+    expect(isScreenModuleEnabled('ai-advisor')).toBe(false);
+    expect(isScreenModuleEnabled('notifications')).toBe(false);
+    expect(isHubCommandVisible('forum')).toBe(false);
+    expect(isHubCommandVisible('booking')).toBe(true);
   });
 
   it('detects VAPID only when configured', () => {

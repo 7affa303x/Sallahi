@@ -19,6 +19,7 @@ import { reportClientError } from '@/lib/error-reporting';
 import { translate } from '@/lib/i18n';
 import { consumeAuthUrlError } from '@/lib/authRedirect';
 import { applyMobileShellClass } from '@/lib/mobileShell';
+import { isScreenModuleEnabled } from '@/lib/featureFlags';
 import BookingTab from '@/tabs/BookingTab';
 import ForumTab from '@/tabs/ForumTab';
 import './App.css';
@@ -102,6 +103,19 @@ function ScreenRouter() {
     return (
       <Suspense fallback={<LoadingFallback />}>
         <LoginScreen redirectScreen={screen} redirectParams={screenParams} />
+      </Suspense>
+    );
+  }
+
+  // Focused Core: soft-block paused modules on deep links (routes stay in codebase).
+  if (screen !== 'home' && !isScreenModuleEnabled(screen)) {
+    return (
+      <Suspense fallback={<LoadingFallback />}>
+        <ComingSoonPage
+          title="الميزة غير مفعّلة حالياً"
+          description="هذه الميزة محفوظة داخل التطبيق وستُفعَّل لاحقاً. يمكنك متابعة الحجز والمواعيد والبروفايل."
+          status="paused"
+        />
       </Suspense>
     );
   }
