@@ -82,7 +82,7 @@ describe('authRedirect', () => {
     );
   });
 
-  it('does not trap OAuth on production vercel.app aliases', () => {
+  it('keeps production vercel.app alias for OAuth until custom domain exists', () => {
     vi.stubGlobal('window', {
       ...window,
       location: {
@@ -95,8 +95,8 @@ describe('authRedirect', () => {
         hash: '',
       },
     });
-    expect(getAuthRedirectUrl('/')).toBe('https://sallahi.app/');
-    expect(getCanonicalOrigin()).toBe('https://sallahi.app');
+    expect(getAuthRedirectUrl('/')).toBe('https://sallahi.vercel.app/');
+    expect(getCanonicalOrigin()).toBe('https://sallahi.vercel.app');
   });
 
   it('clears oauth error query params', () => {

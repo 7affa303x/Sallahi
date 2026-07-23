@@ -8,8 +8,8 @@ function isLocalHost(hostname: string): boolean {
 }
 
 /**
- * Ephemeral Vercel *preview* hosts (git/branch deployments), not production aliases
- * like `sallahi.vercel.app` which must redirect to the canonical apex.
+ * Ephemeral Vercel *preview* hosts (git/branch deployments), not the stable
+ * production alias `sallahi.vercel.app`.
  */
 function isEphemeralVercelPreview(hostname: string): boolean {
   if (!hostname.endsWith('.vercel.app')) return false;
@@ -18,6 +18,11 @@ function isEphemeralVercelPreview(hostname: string): boolean {
   // Hashed deployment URLs: sallahi-<hash>-souf303x.vercel.app
   if (/^[a-z0-9-]+-[a-z0-9]{6,}-[a-z0-9-]+\.vercel\.app$/i.test(hostname)) return true;
   return false;
+}
+
+/** Stable production host while no custom domain is configured. */
+function isProductionVercelAlias(hostname: string): boolean {
+  return hostname === 'sallahi.vercel.app';
 }
 
 /** Post-OAuth / post-login screens that may be restored from sessionStorage. */
@@ -80,11 +85,10 @@ export function sanitizeAuthRedirectIntent(raw: unknown): {
 /**
  * OAuth / magic-link / password-reset redirect target.
  * - localhost → current origin
- * - www.sallahi.app → apex (one SW / one host)
- * - ephemeral Vercel preview → current preview (so PR testing works IF allowlisted in Supabase)
- * - otherwise → canonical https://sallahi.app
- *
- * Never leave users on production `*.vercel.app` aliases (those look like "old preview").
+ * - ephemeral Vercel preview → current preview (allow-listed in Supabase)
+ * - sallahi.vercel.app → stay (production until a custom domain is owned)
+ * - www.sallahi.app → apex when custom domain exists
+ * - otherwise → getSiteUrl() (defaults to https://sallahi.vercel.app)
  */
 export function getAuthRedirectUrl(path = '/'): string {
   if (typeof window !== 'undefined') {
@@ -95,8 +99,11 @@ export function getAuthRedirectUrl(path = '/'): string {
     if (host === 'www.sallahi.app') {
       return `https://sallahi.app${pathPart}`;
     }
-    if (isLocalHost(host) || isEphemeralVercelPreview(host)) {
+    if (isLocalHost(host) || isEphemeralVercelPreview(host) || isProductionVercelAlias(host)) {
       return `${window.location.origin}${pathPart}`;
+    }
+    if (host === 'sallahi.app') {
+      return `https://sallahi.app${pathPart}`;
     }
   }
   return absoluteUrl(path);
@@ -106,7 +113,10 @@ export function getCanonicalOrigin(): string {
   if (typeof window !== 'undefined') {
     const host = window.location.hostname;
     if (host === 'www.sallahi.app') return 'https://sallahi.app';
-    if (isLocalHost(host) || isEphemeralVercelPreview(host)) return window.location.origin;
+    if (isLocalHost(host) || isEphemeralVercelPreview(host) || isProductionVercelAlias(host)) {
+      return window.location.origin;
+    }
+    if (host === 'sallahi.app') return 'https://sallahi.app';
   }
   return getSiteUrl();
 }

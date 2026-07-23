@@ -1,6 +1,6 @@
-/** Canonical public site URL — prefer custom domain for SEO. */
+/** Canonical public site URL — Vercel production until a custom domain is owned. */
 
-const DEFAULT_SITE_URL = 'https://sallahi.app';
+const DEFAULT_SITE_URL = 'https://sallahi.vercel.app';
 
 export function getSiteUrl(): string {
   const fromEnv = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() || '';
@@ -23,5 +23,5 @@ export const SITE_BRAND = {
   nameAr: 'حلاقي',
   nameEn: 'Sallahi',
   supportEmail: 'support@sallahi.app',
-  defaultDomain: 'sallahi.app',
+  defaultDomain: 'sallahi.vercel.app',
 } as const;

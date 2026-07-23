@@ -22,18 +22,19 @@ Buckets and policies are migration-managed. Public: `avatars`, `covers`,
 `portfolio`, `forum-images`, `review-images`. Private: `id-cards`,
 `payment-receipts`.
 
-### 1.4 Auth Settings (critical — wrong Site URL = “old app after Google login”)
+### 1.4 Auth Settings (critical — wrong Site URL breaks Google login)
 1. Go to Authentication → URL Configuration
 2. Enable Email provider + Google OAuth
-3. Set **Site URL** to the canonical apex only: `https://sallahi.app`  
-   - Never use `www.sallahi.app` or an old `*.vercel.app` URL as Site URL  
-   - If `redirectTo` is not allow-listed, Supabase **falls back to Site URL** — that is how users land on an old build after login
+3. Set **Site URL** to the live app host (currently no custom domain):
+   - `https://sallahi.vercel.app`
+   - When you buy a domain later, switch Site URL to that apex only
 4. Redirect URLs allow-list (all required):
-   - `https://sallahi.app/**`
-   - `https://www.sallahi.app/**` (safety; Vercel also redirects www→apex)
+   - `https://sallahi.vercel.app/**`
    - `http://localhost:3000/**` and `http://localhost:5173/**`
    - Vercel PR previews: `https://*-souf303x.vercel.app/**` (or your team slug)
-5. After changing Site URL / allow-list, test Google login from both `sallahi.app` and a fresh preview URL
+5. Google Cloud OAuth client redirect URI must be exactly:
+   - `https://<YOUR_PROJECT_REF>.supabase.co/auth/v1/callback`
+6. `VITE_SUPABASE_URL` must be the project **origin only** (no `/rest/v1` suffix)
 
 ## Step 2: Vercel
 

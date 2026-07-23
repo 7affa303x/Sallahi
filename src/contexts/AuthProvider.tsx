@@ -5,7 +5,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { supabase, isDeveloperMode } from '@/supabase/client';
+import { supabase, isDeveloperMode, isSupabaseConfigured } from '@/supabase/client';
 import { signIn, signUp, signOut, resetPassword, fetchUserProfile } from '@/supabase/auth';
 import { getAuthRedirectUrl, stripOAuthCallbackFromUrl } from '@/lib/authRedirect';
 import { AuthContext, type AuthContextValue, type AuthState } from '@/contexts/authContext';
@@ -320,10 +320,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setState(s => ({ ...s, isLoading: false, isAuthenticated: true, user: { id: 'dev-user' } as User, appUser: DEV_PROFILE }));
       return { data: { url: window.location.origin }, error: null };
     }
+    if (!isSupabaseConfigured()) {
+      const message = 'إعدادات الخادم غير مكتملة. أعد المحاولة بعد ضبط Supabase.';
+      setState(s => ({ ...s, isLoading: false, error: message }));
+      throw new Error(message);
+    }
     try {
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: getAuthRedirectUrl('/') },
+        options: {
+          redirectTo: getAuthRedirectUrl('/'),
+          queryParams: { prompt: 'select_account' },
+        },
       });
       if (error) throw error;
       // Keep isLoading unchanged so the auth gate does not turn the

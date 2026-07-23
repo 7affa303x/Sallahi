@@ -1,26 +1,40 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '@/types/supabase';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
-console.log('Supabase URL:', supabaseUrl);
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
-console.log('Supabase Key:', supabaseKey);
+/**
+ * Normalize project URL from env.
+ * Common misconfig: pasting the REST endpoint (`…/rest/v1`) which breaks OAuth
+ * (`…/rest/v1/auth/v1/...`). Always keep the project origin only.
+ */
+export function normalizeSupabaseUrl(raw: string): string {
+  const trimmed = (raw || '').trim();
+  if (!trimmed) return '';
+  try {
+    const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    const url = new URL(withProtocol);
+    // Drop accidental API path suffixes from dashboard copy-paste.
+    url.pathname = '';
+    url.search = '';
+    url.hash = '';
+    return url.origin;
+  } catch {
+    return trimmed.replace(/\/+$/, '').replace(/\/(rest|auth|storage|functions)\/v1$/i, '');
+  }
+}
+
+const supabaseUrl = normalizeSupabaseUrl(import.meta.env.VITE_SUPABASE_URL || '');
+const supabaseKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
 
 export const isSupabaseConfigured = (): boolean => {
-  console.log('Checking Supabase configuration...');
   if (!supabaseUrl.startsWith('http') || supabaseUrl.length < 20 || supabaseKey.length < 20) {
-    console.log('Supabase not configured: URL or Key too short/invalid prefix.');
     return false;
   }
   if (supabaseUrl.includes('your-project') || supabaseUrl.includes('placeholder')) {
-    console.log('Supabase not configured: URL contains placeholder.');
     return false;
   }
   if (supabaseKey.includes('your_') || supabaseKey === 'placeholder') {
-    console.log('Supabase not configured: Key contains placeholder.');
     return false;
   }
-  console.log('Supabase is configured.');
   return true;
 };
 
